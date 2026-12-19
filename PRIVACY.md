@@ -1,0 +1,45 @@
+# Privacy policy
+
+Applies to Yap Lite and Yap for Windows
+
+Translation happens on your device. You can use Yap without creating a Yap account. Yap Lite processes audio and text inside Chrome. Yap for Windows sends audio and text to its companion on the same computer. Yap does not send those materials to the developer or to an online translation service.
+
+## What Yap reads
+
+Yap checks the tab address to enable its controls on Twitch and stop translation when you leave. When you start listening, it captures that tab’s audio, including other sounds played by the tab. It does not request your microphone or webcam.
+
+Depending on your settings, Yap reads visible chat messages, names, channel titles, rules, About text and panels. It may use page text and speech to detect a language. Twitch usernames and display names can identify people. Yap reads them to translate names when that feature is enabled. Messages and speech can also contain personal information. The developer does not receive a list of viewers or speakers. Translations appear in your local view. When you request draft translation, Yap reads your draft and places the result in the Twitch editor. Review it before sending. Twitch can access text in its own editor. Yap does not send chat messages for you.
+
+## Your controls
+
+In the extension, choose which parts of Twitch to translate. You can turn off name translation while keeping subtitles on. Names may still appear in spoken audio or message text.
+
+## Local storage and deletion
+
+Chrome stores language and model preferences, display settings, update dates and local session state. Yap Lite stores downloaded model files in Chrome and keeps up to 150 recent diagnostic events locally. Auto configure runs a local CPU test and checks available browser storage. The Windows companion stores language models, hardware information used to suggest a profile, and rotating diagnostic logs. Logs can include model names, language codes, timings, device details, local paths and errors. They are capped at about 950 MiB, with older files removed first. Review any exported log before sharing it.
+
+Yap processes audio in short segments and uses temporary text and translation data during a session. It does not maintain an audio archive or a conversation history. Stop translation to end capture and release active models. To clear local data, remove the extension in Chrome and, for the Windows edition, uninstall the companion in Windows Settings. Delete exported diagnostics and downloaded installers separately.
+
+## Optional on-device model training
+
+Full Yap for Windows 0.7.0 and later lets you personalize your downloaded translation model. Training only runs when you choose Train on this device in Settings → Training & maintenance. The public trainer uses only the language pairs, source messages and preferred translations you enter there. It does not automatically collect your chats, keystrokes, drafts or audio for training. Yap Lite has no training feature.
+
+**All training data stays on your device.** Yap never sends your examples or learned weights to the developer, to a cloud service or to other users. Training only affects your local installation. The trainer saves a separate layer of learned weights and hashed text features for your selected translation model. It does not save a history of the original examples. Close the training tab to clear its form. Treat the learned files as private because they can reflect your examples. Chrome profiles that use the same Windows companion share its personalization.
+
+Training again replaces the selected model's learned layer. Saved learning stays on disk until replaced or deleted, even if a model update makes it inactive. Reset learning erases all learned layers. Remove models keeps them unless you also select reset. Uninstall Yap completely removes the companion, downloaded models, learning and logs, then removes the extension. Removing the extension through Chrome alone leaves the Windows files in place.
+
+## Internet connections
+
+Model downloads and update checks contact Hugging Face and its file hosts over HTTPS. Network requests expose your IP address, requested model files and normal request metadata to the host. Yap Lite can also ask Chrome to download and manage language packs for on-device translation. Chrome handles those requests. In Yap for Windows, turn off automatic checks in Settings to use manual updates. When you download the Windows companion, GitHub and its file hosts receive your IP address, the requested file name and standard request information. See [Hugging Face’s privacy policy](https://huggingface.co/privacy). Chrome and Twitch operate their own services independently.
+
+## Use and sharing
+
+Yap uses the data described here to provide and maintain translation. The developer does not sell user data, use it for advertising or credit decisions, or receive your diagnostics automatically. If you voluntarily share a log for support, only send information you want the recipient to see.
+
+Yap complies with the [Chrome Web Store User Data Policy, including its Limited Use requirements](https://developer.chrome.com/docs/webstore/program-policies/limited-use), when handling information obtained through Google APIs. The developer does not receive or use translation content to train models. Only the optional on-device training described above uses examples you explicitly provide.
+
+## Contact
+
+Use the developer contact on the Chrome Web Store listing for your edition or visit [Yap’s Chrome Web Store listing](https://chromewebstore.google.com/detail/oglcojelbpihofljlmlanmipoaldikbn). Please do not include private messages or account credentials.
+
+Yap is an independent extension. It is not affiliated with or endorsed by Twitch.
