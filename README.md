@@ -2,13 +2,28 @@
 
 # Yap for Twitch
 
-Watch a live stream in your preferred language. Yap puts translated captions over the video, translates chat in place and helps you write replies. Speech recognition and translation run on your Windows PC. You don’t need a Yap account, subscription or cloud translation key.
+Follow live streams with translated captions, read Twitch chat in your language and translate your replies before sending. Both editions process speech and text on your device. Choose one edition at a time.
+
+## Yap Lite 0.6.1 for Chrome
+
+**[Download Yap Lite ZIP](https://github.com/Eweyhen/Yap/releases/download/v0.6.1-lite/Yap-Lite-0.6.1.zip) · [Installation guide and checksum](https://github.com/Eweyhen/Yap/releases/tag/v0.6.1-lite) · [Privacy policy](https://yap-privacy.pages.dev/)**
+
+No desktop installer, dedicated GPU or API key required. The GitHub preview installs manually. The [Chrome Web Store listing](https://chromewebstore.google.com/detail/oglcojelbpihofljlmlanmipoaldikbn) is for Lite and may be unavailable during review.
+
+1. Extract **Yap-Lite-0.6.1.zip** into a permanent folder. Use the ZIP linked above instead of GitHub’s automatic source archives.
+2. In desktop Chrome 116 or newer, open `chrome://extensions`, turn on **Developer mode**, click **Load unpacked** and select the folder containing `manifest.json`. Pin Yap Lite in the Extensions menu.
+3. Open a Twitch stream and click Yap Lite. Choose **Whisper Small** for accuracy (about 892 MB total) or **Whisper Base** for lower resource use (about 720 MB total). Click **Download language pack**. Chrome may also download language packs for on-device translation.
+4. Choose your primary language, enable the languages you want to detect and click **Start listening**. Use **Stop & release local resources** to end the session.
+
+Tested in Windows Chrome. Live testing on macOS and Linux is still pending.
+
+## Yap for Windows with desktop companion
 
 **[Windows installer](https://github.com/Eweyhen/Yap/releases/download/v0.4.1-preview/YapSetup.exe) · [Chrome extension ZIP](https://github.com/Eweyhen/Yap/releases/download/v0.4.1-preview/Yap-Extension.zip) · [Release notes and checksums](https://github.com/Eweyhen/Yap/releases/tag/v0.4.1-preview) · [Privacy policy](https://yap-privacy.pages.dev/)**
 
 > **Preview for Windows.** You need both the companion and the extension. The installer is unsigned, so Windows cannot verify its publisher. The GitHub extension uses Chrome’s Developer mode and updates manually. Only install files you trust. If you’re unsure, wait for a signed release.
 
-## What you can do
+### What you can do
 
 - **Follow the conversation.** Choose a primary language and enable the stream languages you want. Select one manually or let Yap use speech, chat and page context to detect it.
 - **Adjust captions.** Drag the overlay within the video and resize it to scale the text.
@@ -18,11 +33,11 @@ Watch a live stream in your preferred language. Yap puts translated captions ove
 
 Yap works on Twitch. Speech and text support vary by language. Names, slang and fast conversations can be mistranslated, so check important details and outgoing messages.
 
-## Before you start
+### Windows requirements
 
 Use Chrome 116 or newer on Windows 10 or 11 x64 with .NET Framework 4.8 and at least 6 GB RAM. Allow 9 GB of free space during setup, plus room for models and updates. A compatible NVIDIA GPU can speed up translation. CPU mode may lag behind live speech. The companion does not support macOS or Linux.
 
-## 1. Install the Windows companion
+### 1. Install the Windows companion
 
 1. Download [YapSetup.exe](https://github.com/Eweyhen/Yap/releases/download/v0.4.1-preview/YapSetup.exe) (about 2.14 GB) and [Yap-Extension.zip](https://github.com/Eweyhen/Yap/releases/download/v0.4.1-preview/Yap-Extension.zip). Ignore GitHub’s automatically generated **Source code** archives.
 2. Check both files against the [release checksums](https://github.com/Eweyhen/Yap/releases/tag/v0.4.1-preview). In the download folder, open PowerShell and run the commands below. Stop if either value differs. A match verifies the file contents, not the publisher’s identity.
@@ -33,11 +48,7 @@ Get-FileHash .\YapSetup.exe -Algorithm SHA256
 Get-FileHash .\Yap-Extension.zip -Algorithm SHA256
 ```
 
-## 2. Install the Chrome extension
-
-Choose one installation method. Both use the same extension ID.
-
-### From GitHub (manual preview)
+### 2. Install the Windows companion’s Chrome extension
 
 1. In File Explorer, right-click **Yap-Extension.zip** and choose **Extract All**. Pick a permanent folder such as **Documents → Yap → Extension**. Keep this folder in place while you use Yap.
 2. In Chrome, type `chrome://extensions` in the address bar and press **Enter**.
@@ -47,11 +58,7 @@ Choose one installation method. Both use the same extension ID.
 
 If your organization disables Developer mode, contact your administrator. See [Chrome’s unpacked extension instructions](https://developer.chrome.com/docs/extensions/get-started/tutorial/hello-world#load-unpacked).
 
-### From the Chrome Web Store (when available)
-
-Open the [Yap listing](https://chromewebstore.google.com/detail/oglcojelbpihofljlmlanmipoaldikbn) and select **Add to Chrome**, then **Add extension**. Pin Yap using Chrome’s Extensions menu. The listing may be unavailable during review. If switching from GitHub, stop translation and remove the unpacked copy first. Removing it clears extension preferences.
-
-## 3. Translate your first stream
+### 3. Translate your first stream
 
 1. Open or refresh a playing stream at [twitch.tv](https://www.twitch.tv/). Click **Yap** on the toolbar. If it still asks for the companion, choose **Check again**.
 2. Choose a profile and click **Download selected models**. Keep Chrome open. The initial download is about 1.2–7.8 GB. Start with **Light** for the smallest download.
@@ -59,13 +66,12 @@ Open the [Yap listing](https://chromewebstore.google.com/detail/oglcojelbpihoflj
 4. Click **Start listening**. Wait for someone to speak. To test text translation, enable **Chat messages**. Turn it off to see the originals.
 5. Click **Stop & release local resources** when you finish.
 
-## What stays private
+## Privacy for both editions
 
 **Yap does not send your audio, chat, usernames, drafts or translations to the developer or a cloud translation service.** There is no developer analytics or automatic diagnostic upload. We don’t sell user data.
-
 - **On your PC** — Yap captures audio from the selected Twitch tab while listening. It reads relevant page text and usernames for translation and language detection. It reads a draft when you request its translation. It does not use your microphone or webcam. Settings, models and rotating diagnostic logs stay local.
 - **On Twitch** — Twitch can access text in its own chat editor. Yap does not send your messages for you.
-- **On the network** — GitHub serves release files. Model downloads and update checks contact Hugging Face and its file hosts over HTTPS. These services receive normal request information, including your IP address. You can disable automatic model checks in Settings.
+- **On the network** — GitHub serves release files. Model downloads and update checks contact Hugging Face and its file hosts over HTTPS. These services receive normal request information, including your IP address. Yap for Windows lets you disable automatic model checks in Settings. Lite uses Chrome’s on-device translation when available and M2M100 as a local fallback.
 
 Read the [full privacy policy](https://yap-privacy.pages.dev/). Review any exported log before sharing it. Keep private messages, account details and raw logs out of public issues.
 
@@ -74,6 +80,6 @@ Read the [full privacy policy](https://yap-privacy.pages.dev/). Review any expor
 - **Update a GitHub installation** — Stop translation. Download the new extension ZIP from [Releases](https://github.com/Eweyhen/Yap/releases), verify it, and replace the contents of the original extension folder. Click **Reload** on Yap’s card at `chrome://extensions`, then refresh Twitch. Run the new Windows installer if the release calls for it. Model updates are separate.
 - **Chrome says the manifest is missing** — Check that the folder you selected directly contains `manifest.json`. The GitHub source archives do not contain the extension.
 - **Companion unavailable** — Check that the ID on Yap’s Chrome card is `oglcojelbpihofljlmlanmipoaldikbn`. Stop translation, run **Install or repair** under the same Windows account, then open Yap on Twitch and select **Check again**.
-- **Remove Yap** — Stop translation and remove the extension at `chrome://extensions`. In Windows **Settings → Apps**, uninstall the Yap companion to remove its models and logs. Delete the extracted folder, installers and any exported logs separately.
+- **Remove Yap** — Stop translation and remove the extension at `chrome://extensions`. For the Windows edition, in **Settings → Apps**, uninstall the Yap companion to remove its models and logs. Delete the extracted folder, installers and any exported logs separately.
 
 Yap is independent of Twitch and is not affiliated with or endorsed by Twitch.
