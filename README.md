@@ -6,7 +6,7 @@
 
 Follow live streams with translated captions, read Twitch chat in your language and translate your replies before sending. Both editions process speech and text on your device. Choose one edition at a time.
 
-**[Report a security concern privately](https://github.com/Eweyhen/Yap/security/advisories/new)** · [Security policy for Yap and Yap Lite](https://github.com/Eweyhen/Yap/security/policy)
+**[Privacy policy](PRIVACY.md)** · **[Report a security concern privately](https://github.com/Eweyhen/Yap/security/advisories/new)** · [Security policy for Yap and Yap Lite](https://github.com/Eweyhen/Yap/security/policy)
 
 ## What changed in full Yap 0.7.0
 
@@ -108,7 +108,7 @@ If your organization disables Developer mode, contact your administrator. See [C
 - **On Twitch** — Twitch can access text in its own chat editor. Yap does not send your messages for you.
 - **On the network** — GitHub serves release files. Model downloads and update checks contact Hugging Face and its file hosts over HTTPS. These services receive normal request information, including your IP address. Yap for Windows lets you disable automatic model checks in Settings. Lite uses Chrome’s on-device translation when available and M2M100 as a local fallback.
 
-Read the [full privacy policy](https://yap-privacy.pages.dev/). Review any exported log before sharing it. Keep private messages, account details and raw logs out of public issues.
+Read the [full privacy policy on GitHub](PRIVACY.md) or [view the standalone copy](https://yap-privacy.pages.dev/). Review any exported log before sharing it. Keep private messages, account details and raw logs out of public issues.
 
 ## Updates, troubleshooting and removal
 
