@@ -2,6 +2,8 @@
 
 # Yap for Twitch
 
+> **AI disclosure** — Yap and Yap Lite were developed with assistance from GPT 6.3 Astra.
+
 Follow live streams with translated captions, read Twitch chat in your language and translate your replies before sending. Both editions process speech and text on your device. Choose one edition at a time.
 
 ## Yap Lite 0.6.1 for Chrome
