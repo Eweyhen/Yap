@@ -6,6 +6,8 @@
 
 Follow live streams with translated captions, read Twitch chat in your language and translate your replies before sending. Both editions process speech and text on your device. Choose one edition at a time.
 
+**[Report a security concern privately](https://github.com/Eweyhen/Yap/security/advisories/new)** · [Security policy for Yap and Yap Lite](https://github.com/Eweyhen/Yap/security/policy)
+
 ## What changed in Yap 0.4.4 and Yap Lite 0.6.3
 
 Both editions now translate the name after **Pinned by** and the original message author, even when they’re different people. Turn **Names** off to restore both original display names. **Chat messages** controls the message separately. Badges, links and timestamps stay in place.
