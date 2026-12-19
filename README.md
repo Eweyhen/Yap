@@ -8,11 +8,17 @@ Follow live streams with translated captions, read Twitch chat in your language 
 
 **[Report a security concern privately](https://github.com/Eweyhen/Yap/security/advisories/new)** · [Security policy for Yap and Yap Lite](https://github.com/Eweyhen/Yap/security/policy)
 
-## What changed in Yap 0.4.5
+## What changed in Yap 0.5.0
+
+The **Quality** profile now uses Hy-MT3 7B locally for translation. Incoming Twitch chat and outgoing drafts use conversational wording with extra guidance for gaming slang, including Japanese, Russian and English expressions. Each message is translated individually. Captions and page text keep a neutral tone. Check drafts before sending, especially jokes and community-specific slang. Yap never sends messages for you.
+
+**Upgrade both Windows files.** Stop translation, verify both downloads and run **YapSetup.exe → Install or repair**. Replace the files in your existing unpacked extension folder with the contents of **Yap-Extension.zip**, click **Reload** at `chrome://extensions` and refresh Twitch. In Yap settings choose **Quality** and download the selected models. Allow about 5.15 GB for the new translation model. Existing compatible speech models are reused. Yap Lite is unchanged.
+
+### Previous fixes in Yap 0.4.5
 
 The full Windows edition now hides the subtitle overlay 10 seconds after the last audio clip with recognized speech. The next translation brings it back automatically. The player stays clear while Yap waits for speech. Common sound labels such as music and applause no longer restart the timer.
 
-Only the Chrome extension changed. Keep your Windows companion and models. Yap Lite remains at 0.6.3.
+
 
 ### Previous fixes in Yap 0.4.4 and Yap Lite 0.6.3
 
@@ -38,7 +44,7 @@ Tested in Windows Chrome. Live testing on macOS and Linux is still pending.
 
 ## Yap for Windows with desktop companion
 
-**[Windows installer](https://github.com/Eweyhen/Yap/releases/download/v0.4.1-preview/YapSetup.exe) · [Chrome extension ZIP](https://github.com/Eweyhen/Yap/releases/download/v0.4.5-preview/Yap-Extension.zip) · [Release notes and checksums](https://github.com/Eweyhen/Yap/releases/tag/v0.4.5-preview) · [Privacy policy](https://yap-privacy.pages.dev/)**
+**[Windows installer](https://github.com/Eweyhen/Yap/releases/download/v0.5.0-preview/YapSetup.exe) · [Chrome extension ZIP](https://github.com/Eweyhen/Yap/releases/download/v0.5.0-preview/Yap-Extension.zip) · [Release notes and checksums](https://github.com/Eweyhen/Yap/releases/tag/v0.5.0-preview) · [Privacy policy](https://yap-privacy.pages.dev/)**
 
 > **Preview for Windows.** You need both the companion and the extension. The installer is unsigned, so Windows cannot verify its publisher. The GitHub extension uses Chrome’s Developer mode and updates manually. Only install files you trust. If you’re unsure, wait for a signed release.
 
@@ -58,8 +64,8 @@ Use Chrome 116 or newer on Windows 10 or 11 x64 with .NET Framework 4.8 and at l
 
 ### 1. Install the Windows companion
 
-1. Download [YapSetup.exe](https://github.com/Eweyhen/Yap/releases/download/v0.4.1-preview/YapSetup.exe) (about 2.14 GB) and [Yap-Extension.zip](https://github.com/Eweyhen/Yap/releases/download/v0.4.5-preview/Yap-Extension.zip). Ignore GitHub’s automatically generated **Source code** archives.
-2. Check both files against the [release checksums](https://github.com/Eweyhen/Yap/releases/tag/v0.4.5-preview). In the download folder, open PowerShell and run the commands below. Stop if either value differs. A match verifies the file contents, not the publisher’s identity.
+1. Download [YapSetup.exe](https://github.com/Eweyhen/Yap/releases/download/v0.5.0-preview/YapSetup.exe) (about 2.14 GB) and [Yap-Extension.zip](https://github.com/Eweyhen/Yap/releases/download/v0.5.0-preview/Yap-Extension.zip). Ignore GitHub’s automatically generated **Source code** archives.
+2. Check both files against the [release checksums](https://github.com/Eweyhen/Yap/releases/tag/v0.5.0-preview). In the download folder, open PowerShell and run the commands below. Stop if either value differs. A match verifies the file contents, not the publisher’s identity.
 3. Open `YapSetup.exe`, choose **Install or repair**, and wait for setup to finish. You do not need to start a separate server or batch file.
 
 ```powershell
@@ -80,7 +86,7 @@ If your organization disables Developer mode, contact your administrator. See [C
 ### 3. Translate your first stream
 
 1. Open or refresh a playing stream at [twitch.tv](https://www.twitch.tv/). Click **Yap** on the toolbar. If it still asks for the companion, choose **Check again**.
-2. Choose a profile and click **Download selected models**. Keep Chrome open. The initial download is about 1.2–7.8 GB. Start with **Light** for the smallest download.
+2. Choose a profile and click **Download selected models**. Keep Chrome open. The initial download is about 1.2–8.3 GB. Start with **Light** for the smallest download.
 3. In **Settings**, choose your **Primary language** and enable the languages you want to recognize. Turn on **Auto translate** or select a stream language manually.
 4. Click **Start listening**. Wait for someone to speak. To test text translation, enable **Chat messages**. Turn it off to see the originals.
 5. Click **Stop & release local resources** when you finish.
