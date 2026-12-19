@@ -8,7 +8,15 @@ Follow live streams with translated captions, read Twitch chat in your language 
 
 **[Privacy policy](PRIVACY.md)** · **[Report a security concern privately](https://github.com/Eweyhen/Yap/security/advisories/new)** · [Security policy for Yap and Yap Lite](https://github.com/Eweyhen/Yap/security/policy)
 
-## What changed in full Yap 0.7.0
+## New in Yap 0.7.1 and Yap Lite 0.6.4
+
+**Choose your app language** on first use. Select a language and click **Apply**. To change it later, open **Settings → App language** at the top of the panel. The **English** button restores the original interface. Your primary language still controls captions and Twitch text independently.
+
+Menus and status messages translate on your device. Chrome may download a language pack. Language choices depend on your browser and available local models. Some labels may stay in English. Both editions also have a larger, clearer purple toolbar icon.
+
+**Already on full Yap 0.7.0?** Update only **Yap-Extension.zip**. The Windows companion is unchanged. New Windows users need both files linked below.
+
+### Previous changes in full Yap 0.7.0
 
 **Optional on-device model training.** Open **Settings → Training & maintenance** on a Twitch tab. Choose the languages, enter a message and your preferred translation, and select **Train on this device**. Training stops the current session. Restart translation when it finishes.
 
@@ -17,7 +25,7 @@ Follow live streams with translated captions, read Twitch chat in your language 
 - Enter up to 40 examples per run. Training replaces the selected model’s previous learning, so include every example you want it to learn. The trainer saves learned weights locally and keeps no example history. A model revision may require retraining.
 - **Reset learning** erases all personalization while keeping downloads. **Remove models** clears downloaded speech and translation models and lets you choose whether to keep your learning. **Uninstall Yap completely** removes the Windows companion and its data, then the extension. All three actions ask first.
 
-**Update both Windows files.** Stop translation, verify both downloads and run **YapSetup.exe → Install or repair**. Replace the files in the existing unpacked folder with the contents of **Yap-Extension.zip**, click **Reload** at `chrome://extensions` and refresh Twitch. Compatible models are reused.
+**Upgrading from a Windows version older than 0.7.0?** Update both files. Stop translation, verify both downloads and run **YapSetup.exe → Install or repair**. Replace the files in the existing unpacked folder with the contents of **Yap-Extension.zip**, click **Reload** at `chrome://extensions` and refresh Twitch. Compatible models are reused.
 
 ### Previous changes in Yap 0.5.0
 
@@ -38,22 +46,22 @@ Both editions now translate the name after **Pinned by** and the original messag
 - **Both editions** now translate the pinned message above Twitch chat. Links stay clickable. Turn chat translation off to restore the original text.
 - **Yap for Windows** fixes garbled punctuation during model setup and downloads. The Windows companion is unchanged.
 
-## Yap Lite 0.6.3 for Chrome
+## Yap Lite 0.6.4 for Chrome
 
-**[Download Yap Lite ZIP](https://github.com/Eweyhen/Yap/releases/download/v0.6.3-lite/Yap-Lite-0.6.3.zip) · [Installation guide and checksum](https://github.com/Eweyhen/Yap/releases/tag/v0.6.3-lite) · [Privacy policy](https://yap-privacy.pages.dev/)**
+**[Download Yap Lite ZIP](https://github.com/Eweyhen/Yap/releases/download/v0.6.4-lite/Yap-Lite-0.6.4.zip) · [Installation guide and checksum](https://github.com/Eweyhen/Yap/releases/tag/v0.6.4-lite) · [Privacy policy](https://yap-privacy.pages.dev/)**
 
 No desktop installer, dedicated GPU or API key required. The GitHub preview installs manually. The [Chrome Web Store listing](https://chromewebstore.google.com/detail/oglcojelbpihofljlmlanmipoaldikbn) is for Lite and may be unavailable during review.
 
-1. Extract **Yap-Lite-0.6.3.zip** into a permanent folder. Use the ZIP linked above instead of GitHub’s automatic source archives.
+1. Extract **Yap-Lite-0.6.4.zip** into a permanent folder. Use the ZIP linked above instead of GitHub’s automatic source archives.
 2. In desktop Chrome 116 or newer, open `chrome://extensions`, turn on **Developer mode**, click **Load unpacked** and select the folder containing `manifest.json`. Pin Yap Lite in the Extensions menu.
-3. Open a Twitch stream and click Yap Lite. Choose **Whisper Small** for accuracy (about 892 MB total) or **Whisper Base** for lower resource use (about 720 MB total). Click **Download language pack**. Chrome may also download language packs for on-device translation.
+3. Choose your app language and click **Apply**. Open a Twitch stream and click Yap Lite. Choose **Whisper Small** for accuracy (about 892 MB total) or **Whisper Base** for lower resource use (about 720 MB total). Click **Download language pack**. Chrome may also download language packs for on-device translation.
 4. Choose your primary language, enable the languages you want to detect and click **Start listening**. Use **Stop & release local resources** to end the session.
 
 Tested in Windows Chrome. Live testing on macOS and Linux is still pending.
 
 ## Yap for Windows with desktop companion
 
-**[Windows installer](https://github.com/Eweyhen/Yap/releases/download/v0.7.0-preview/YapSetup.exe) · [Chrome extension ZIP](https://github.com/Eweyhen/Yap/releases/download/v0.7.0-preview/Yap-Extension.zip) · [Release notes and checksums](https://github.com/Eweyhen/Yap/releases/tag/v0.7.0-preview) · [Privacy policy](https://yap-privacy.pages.dev/)**
+**[Windows installer](https://github.com/Eweyhen/Yap/releases/download/v0.7.0-preview/YapSetup.exe) · [Chrome extension ZIP](https://github.com/Eweyhen/Yap/releases/download/v0.7.1-preview/Yap-Extension.zip) · [Release notes and checksums](https://github.com/Eweyhen/Yap/releases/tag/v0.7.1-preview) · [Privacy policy](https://yap-privacy.pages.dev/)**
 
 > **Preview for Windows.** You need both the companion and the extension. The installer is unsigned, so Windows cannot verify its publisher. The GitHub extension uses Chrome’s Developer mode and updates manually. Only install files you trust. If you’re unsure, wait for a signed release.
 
@@ -73,8 +81,8 @@ Use Chrome 116 or newer on Windows 10 or 11 x64 with .NET Framework 4.8 and at l
 
 ### 1. Install the Windows companion
 
-1. Download [YapSetup.exe](https://github.com/Eweyhen/Yap/releases/download/v0.7.0-preview/YapSetup.exe) (about 2.14 GB) and [Yap-Extension.zip](https://github.com/Eweyhen/Yap/releases/download/v0.7.0-preview/Yap-Extension.zip). Ignore GitHub’s automatically generated **Source code** archives.
-2. Check both files against the [release checksums](https://github.com/Eweyhen/Yap/releases/tag/v0.7.0-preview). In the download folder, open PowerShell and run the commands below. Stop if either value differs. A match verifies the file contents, not the publisher’s identity.
+1. Download [YapSetup.exe](https://github.com/Eweyhen/Yap/releases/download/v0.7.0-preview/YapSetup.exe) (about 2.14 GB) and [Yap-Extension.zip](https://github.com/Eweyhen/Yap/releases/download/v0.7.1-preview/Yap-Extension.zip). Ignore GitHub’s automatically generated **Source code** archives.
+2. Check both files against the [release checksums](https://github.com/Eweyhen/Yap/releases/tag/v0.7.1-preview). In the download folder, open PowerShell and run the commands below. Stop if either value differs. A match verifies the file contents, not the publisher’s identity.
 3. Open `YapSetup.exe`, choose **Install or repair**, and wait for setup to finish. You do not need to start a separate server or batch file.
 
 ```powershell
@@ -88,7 +96,7 @@ Get-FileHash .\Yap-Extension.zip -Algorithm SHA256
 2. In Chrome, type `chrome://extensions` in the address bar and press **Enter**.
 3. Turn on **Developer mode** in the upper-right corner. Select **Load unpacked**.
 4. Select the extracted folder that directly contains `manifest.json`. Choose the folder itself, not the ZIP or the JSON file.
-5. Confirm that **Yap** is enabled. Open Chrome’s **Extensions** puzzle-piece menu and click the pin next to **Yap**.
+5. Choose your app language and click **Apply**. Confirm that **Yap** is enabled. Open Chrome’s **Extensions** puzzle-piece menu and click the pin next to **Yap**.
 
 If your organization disables Developer mode, contact your administrator. See [Chrome’s unpacked extension instructions](https://developer.chrome.com/docs/extensions/get-started/tutorial/hello-world#load-unpacked).
 
