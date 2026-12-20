@@ -6,9 +6,15 @@
 
 Follow live streams with translated captions, read Twitch chat in your language and translate your replies before sending. Both editions process speech and text on your device. Choose one edition at a time.
 
+## [Install Yap Lite from the Chrome Web Store](https://chromewebstore.google.com/detail/oglcojelbpihofljlmlanmipoaldikbn)
+
+Select **Add to Chrome**, then **Add extension**. Open Yap Lite on Twitch to download your language pack. No desktop installer or Developer mode is required.
+
 **[Privacy policy](PRIVACY.md)** · **[Report a security concern privately](https://github.com/Eweyhen/Yap/security/advisories/new)** · [Security policy for Yap and Yap Lite](https://github.com/Eweyhen/Yap/security/policy)
 
 ## Get the latest GitHub previews
+
+These are manual downloads. The GitHub preview may be newer than the version available in the Chrome Web Store.
 
 | Edition | Downloads | Setup and checksums |
 | --- | --- | --- |
@@ -48,6 +54,10 @@ Choose your app language on first use or change it under **Settings → App lang
 Both editions translate pinned chat messages and names separately. In full Yap, the Quality profile uses Hy-MT3 7B for conversational chat and drafts. Captions hide after 10 seconds without recognized speech and return with the next translation.
 
 ## Yap Lite 0.6.5 for Chrome
+
+**[Install from the Chrome Web Store](https://chromewebstore.google.com/detail/oglcojelbpihofljlmlanmipoaldikbn)**
+
+### Manual installation from GitHub
 
 **[Download Yap Lite ZIP](https://github.com/Eweyhen/Yap/releases/download/v0.6.5-lite/Yap-Lite-0.6.5.zip) · [Installation guide and checksum](https://github.com/Eweyhen/Yap/releases/tag/v0.6.5-lite) · [Privacy policy](https://yap-privacy.pages.dev/)**
 
