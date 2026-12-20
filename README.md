@@ -8,60 +8,61 @@ Follow live streams with translated captions, read Twitch chat in your language 
 
 **[Privacy policy](PRIVACY.md)** · **[Report a security concern privately](https://github.com/Eweyhen/Yap/security/advisories/new)** · [Security policy for Yap and Yap Lite](https://github.com/Eweyhen/Yap/security/policy)
 
-## New in Yap 0.7.1 and Yap Lite 0.6.4
+## Get the latest GitHub previews
 
-**Choose your app language** on first use. Select a language and click **Apply**. To change it later, open **Settings → App language** at the top of the panel. The **English** button restores the original interface. Your primary language still controls captions and Twitch text independently.
+| Edition | Downloads | Setup and checksums |
+| --- | --- | --- |
+| **Yap Lite 0.6.5** · Chrome only | [Yap-Lite-0.6.5.zip](https://github.com/Eweyhen/Yap/releases/download/v0.6.5-lite/Yap-Lite-0.6.5.zip) | [Lite release notes](https://github.com/Eweyhen/Yap/releases/tag/v0.6.5-lite) |
+| **Full Yap 0.8.0** · Windows | [YapSetup.exe](https://github.com/Eweyhen/Yap/releases/download/v0.8.0/YapSetup.exe) and [Yap-Extension.zip](https://github.com/Eweyhen/Yap/releases/download/v0.8.0/Yap-Extension.zip) | [Windows release notes](https://github.com/Eweyhen/Yap/releases/tag/v0.8.0) |
 
-Menus and status messages translate on your device. Chrome may download a language pack. Language choices depend on your browser and available local models. Some labels may stay in English. Both editions also have a larger, clearer purple toolbar icon.
+**Upgrading full Yap?** Install both files, even if you already have the earlier 0.8.0 preview. The Windows installer is unsigned. Verify the checksums and only run it if you trust the source. Stop translation, run **Install or repair**, then replace the contents of your unpacked extension folder. Compatible models and learned preferences are preserved.
 
-**Already on full Yap 0.7.0?** Update only **Yap-Extension.zip**. The Windows companion is unchanged. New Windows users need both files linked below.
+**Upgrading Lite?** Replace the contents of your unpacked Lite folder with the extracted ZIP. No Windows installer is needed.
 
-### Previous changes in full Yap 0.7.0
+For either upgrade, click **Reload** on the extension at `chrome://extensions` and refresh Twitch.
 
-**Optional on-device model training.** Open **Settings → Training & maintenance** on a Twitch tab. Choose the languages, enter a message and your preferred translation, and select **Train on this device**. Training stops the current session. Restart translation when it finishes.
+## What’s new
 
-- Only your downloaded Hy-MT translation model is personalized. A small, separate layer learns which wording to favor in similar chat messages. It can help with slang and phrasing, but exact results vary. Speech recognition is unchanged.
-- **All training data stays on your device.** Yap never uploads your examples or learned weights to the developer, a cloud service or anyone else. Your corrections never train another user’s model. The public trainer only uses examples you enter. Treat the learned weights as private.
-- Enter up to 40 examples per run. Training replaces the selected model’s previous learning, so include every example you want it to learn. The trainer saves learned weights locally and keeps no example history. A model revision may require retraining.
-- **Reset learning** erases all personalization while keeping downloads. **Remove models** clears downloaded speech and translation models and lets you choose whether to keep your learning. **Uninstall Yap completely** removes the Windows companion and its data, then the extension. All three actions ask first.
+**Both editions** request Twitch audio later in startup to help prevent expired capture requests. Busy chats give older messages regular turns while keeping pinned messages a priority. Translated replies now update Twitch’s editor more reliably when you press Enter or click Chat. Review the draft before sending. Yap never sends it for you.
 
-**Upgrading from a Windows version older than 0.7.0?** Update both files. Stop translation, verify both downloads and run **YapSetup.exe → Install or repair**. Replace the files in the existing unpacked folder with the contents of **Yap-Extension.zip**, click **Reload** at `chrome://extensions` and refresh Twitch. Compatible models are reused.
+**Yap Lite 0.6.5** handles incomplete chat translation batches more reliably. Press **Shift + Esc** in Chrome to find Lite’s named workers.
 
-### Previous changes in Yap 0.5.0
+**Full Yap 0.8.0** can start speech recognition and translation in parallel when GPU memory allows. Captions stay in recording order, and stale clips are dropped under heavy load to reduce lag. The Windows companion limits simultaneous requests and keeps raw requests out of HTTP logs. Look for the purple Yap icon and named processes in Windows Task Manager.
 
-The **Quality** profile now uses Hy-MT3 7B locally for translation. Incoming Twitch chat and outgoing drafts use conversational wording with extra guidance for gaming slang, including Japanese, Russian and English expressions. Each message is translated individually. Captions and page text keep a neutral tone. Check drafts before sending, especially jokes and community-specific slang. Yap never sends messages for you.
+### Teach full Yap your preferred wording
 
-### Previous fixes in Yap 0.4.5
+Open **Settings → Training & maintenance** on Twitch with a supported Hy-MT translator.
 
-The full Windows edition now hides the subtitle overlay 10 seconds after the last audio clip with recognized speech. The next translation brings it back automatically. The player stays clear while Yap waits for speech. Common sound labels such as music and applause no longer restart the timer.
+1. Choose the source and target languages. Enter your message and write your preferred translation, or click **Suggest translations** to compare up to three options. Each shows a style note and a translation back into your source language.
+2. In **Suggestion settings**, choose **Always show**, **Allow** or **Never suggest** for Literal, Balanced, Twitch / Gaming, Friendly and Formal. Preferences are saved separately for each language direction.
+3. Edit your choices and click **Train on this device**. Training pauses translation and adds up to 40 examples per session to existing learning. Correcting the same message in the same direction updates that preference. Restart translation when training finishes.
 
+**Training stays on your device.** Suggestions alone never train anything. Training personalizes only your selected translation model. Speech recognition stays unchanged. The public trainer saves learned weights and hashed features locally without a readable example history. Chrome profiles sharing the Windows companion share this learning. A model revision may require a reset.
 
+Use **Reset learning** to erase personalization while keeping downloads, **Remove models** to clear downloads and choose whether to keep learning, or **Uninstall Yap completely** to remove the companion, its data and the extension. Each action asks for confirmation.
 
-### Previous fixes in Yap 0.4.4 and Yap Lite 0.6.3
+### Language and display controls
 
-Both editions now translate the name after **Pinned by** and the original message author, even when they’re different people. Turn **Names** off to restore both original display names. **Chat messages** controls the message separately. Badges, links and timestamps stay in place.
+Choose your app language on first use or change it under **Settings → App language**. Your primary language controls translation independently. Chrome may download language packs. Some labels may remain in English.
 
-### Previous fixes in Yap 0.4.3 and Yap Lite 0.6.2
+Both editions translate pinned chat messages and names separately. In full Yap, the Quality profile uses Hy-MT3 7B for conversational chat and drafts. Captions hide after 10 seconds without recognized speech and return with the next translation.
 
-- **Both editions** now translate the pinned message above Twitch chat. Links stay clickable. Turn chat translation off to restore the original text.
-- **Yap for Windows** fixes garbled punctuation during model setup and downloads. The Windows companion is unchanged.
+## Yap Lite 0.6.5 for Chrome
 
-## Yap Lite 0.6.4 for Chrome
+**[Download Yap Lite ZIP](https://github.com/Eweyhen/Yap/releases/download/v0.6.5-lite/Yap-Lite-0.6.5.zip) · [Installation guide and checksum](https://github.com/Eweyhen/Yap/releases/tag/v0.6.5-lite) · [Privacy policy](https://yap-privacy.pages.dev/)**
 
-**[Download Yap Lite ZIP](https://github.com/Eweyhen/Yap/releases/download/v0.6.4-lite/Yap-Lite-0.6.4.zip) · [Installation guide and checksum](https://github.com/Eweyhen/Yap/releases/tag/v0.6.4-lite) · [Privacy policy](https://yap-privacy.pages.dev/)**
+No desktop installer, dedicated GPU or API key required. The GitHub preview installs manually.
 
-No desktop installer, dedicated GPU or API key required. The GitHub preview installs manually. The [Chrome Web Store listing](https://chromewebstore.google.com/detail/oglcojelbpihofljlmlanmipoaldikbn) is for Lite and may be unavailable during review.
-
-1. Extract **Yap-Lite-0.6.4.zip** into a permanent folder. Use the ZIP linked above instead of GitHub’s automatic source archives.
+1. Extract **Yap-Lite-0.6.5.zip** into a permanent folder. Use the ZIP linked above instead of GitHub’s automatic source archives.
 2. In desktop Chrome 116 or newer, open `chrome://extensions`, turn on **Developer mode**, click **Load unpacked** and select the folder containing `manifest.json`. Pin Yap Lite in the Extensions menu.
 3. Choose your app language and click **Apply**. Open a Twitch stream and click Yap Lite. Choose **Whisper Small** for accuracy (about 892 MB total) or **Whisper Base** for lower resource use (about 720 MB total). Click **Download language pack**. Chrome may also download language packs for on-device translation.
 4. Choose your primary language, enable the languages you want to detect and click **Start listening**. Use **Stop & release local resources** to end the session.
 
 Tested in Windows Chrome. Live testing on macOS and Linux is still pending.
 
-## Yap for Windows with desktop companion
+## Yap 0.8.0 for Windows with desktop companion
 
-**[Windows installer](https://github.com/Eweyhen/Yap/releases/download/v0.7.0-preview/YapSetup.exe) · [Chrome extension ZIP](https://github.com/Eweyhen/Yap/releases/download/v0.7.1-preview/Yap-Extension.zip) · [Release notes and checksums](https://github.com/Eweyhen/Yap/releases/tag/v0.7.1-preview) · [Privacy policy](https://yap-privacy.pages.dev/)**
+**[Windows installer](https://github.com/Eweyhen/Yap/releases/download/v0.8.0/YapSetup.exe) · [Chrome extension ZIP](https://github.com/Eweyhen/Yap/releases/download/v0.8.0/Yap-Extension.zip) · [Release notes and checksums](https://github.com/Eweyhen/Yap/releases/tag/v0.8.0) · [Privacy policy](https://yap-privacy.pages.dev/)**
 
 > **Preview for Windows.** You need both the companion and the extension. The installer is unsigned, so Windows cannot verify its publisher. The GitHub extension uses Chrome’s Developer mode and updates manually. Only install files you trust. If you’re unsure, wait for a signed release.
 
@@ -81,8 +82,8 @@ Use Chrome 116 or newer on Windows 10 or 11 x64 with .NET Framework 4.8 and at l
 
 ### 1. Install the Windows companion
 
-1. Download [YapSetup.exe](https://github.com/Eweyhen/Yap/releases/download/v0.7.0-preview/YapSetup.exe) (about 2.14 GB) and [Yap-Extension.zip](https://github.com/Eweyhen/Yap/releases/download/v0.7.1-preview/Yap-Extension.zip). Ignore GitHub’s automatically generated **Source code** archives.
-2. Check both files against the [release checksums](https://github.com/Eweyhen/Yap/releases/tag/v0.7.1-preview). In the download folder, open PowerShell and run the commands below. Stop if either value differs. A match verifies the file contents, not the publisher’s identity.
+1. Download [YapSetup.exe](https://github.com/Eweyhen/Yap/releases/download/v0.8.0/YapSetup.exe) (about 2.14 GB) and [Yap-Extension.zip](https://github.com/Eweyhen/Yap/releases/download/v0.8.0/Yap-Extension.zip). Ignore GitHub’s automatically generated **Source code** archives.
+2. Check both files against the [release checksums](https://github.com/Eweyhen/Yap/releases/tag/v0.8.0). In the download folder, open PowerShell and run the commands below. Stop if either value differs. A match verifies the file contents, not the publisher’s identity.
 3. Open `YapSetup.exe`, choose **Install or repair**, and wait for setup to finish. You do not need to start a separate server or batch file.
 
 ```powershell
@@ -112,7 +113,7 @@ If your organization disables Developer mode, contact your administrator. See [C
 
 **Yap does not send your audio, chat, usernames, drafts or translations to the developer or a cloud translation service.** There is no developer analytics or automatic diagnostic upload. We don’t sell user data.
 - **On your PC** — Yap captures audio from the selected Twitch tab while listening. It reads relevant page text and usernames for translation and language detection. It reads a draft when you request its translation. It does not use your microphone or webcam. Settings, models and rotating diagnostic logs stay local.
-- **Full Yap training** — Your optional corrections train a local layer for the selected model. Learned weights stay in your Windows account until reset or removed. Chrome profiles using the same companion share this learning.
+- **Full Yap training** — Your optional corrections train a local layer for the selected model. Learned weights and hashed features stay in your Windows account until reset or removed. Chrome profiles using the same companion share this learning.
 - **On Twitch** — Twitch can access text in its own chat editor. Yap does not send your messages for you.
 - **On the network** — GitHub serves release files. Model downloads and update checks contact Hugging Face and its file hosts over HTTPS. These services receive normal request information, including your IP address. Yap for Windows lets you disable automatic model checks in Settings. Lite uses Chrome’s on-device translation when available and M2M100 as a local fallback.
 
@@ -120,7 +121,7 @@ Read the [full privacy policy on GitHub](PRIVACY.md) or [view the standalone cop
 
 ## Updates, troubleshooting and removal
 
-- **Update a GitHub installation** — Stop translation. Download the new extension ZIP from [Releases](https://github.com/Eweyhen/Yap/releases), verify it, and replace the contents of the original extension folder. Click **Reload** on Yap’s card at `chrome://extensions`, then refresh Twitch. Run the new Windows installer if the release calls for it. Model updates are separate.
+- **Update a GitHub installation** — Stop translation. Download the new extension ZIP from the [downloads table](#get-the-latest-github-previews), verify it, and replace the contents of the original extension folder. Click **Reload** on Yap’s card at `chrome://extensions`, then refresh Twitch. Run the new Windows installer if the release calls for it. Model updates are separate.
 - **Chrome says the manifest is missing** — Check that the folder you selected directly contains `manifest.json`. The GitHub source archives do not contain the extension.
 - **Companion unavailable** — Check that the ID on Yap’s Chrome card is `oglcojelbpihofljlmlanmipoaldikbn`. Stop translation, run **Install or repair** under the same Windows account, then open Yap on Twitch and select **Check again**.
 - **Remove Yap** — In full Yap, use **Settings → Training & maintenance → Uninstall Yap completely**. This affects every Chrome profile that uses the same Windows companion. If you remove the extension through Chrome first, uninstall the companion separately in **Windows Settings → Apps**. Remove unpacked folders, installers and exported logs separately.
