@@ -12,9 +12,15 @@ This includes tab audio capture, Twitch page and draft access, local browser sto
 
 ## Identify your build
 
-- [Full Yap 0.8.0](https://github.com/Eweyhen/Yap/releases/tag/v0.8.0) updates both the Chrome extension and Windows companion. The earlier v0.8.0-preview can display the same version. Include the release tag and whether you updated both files.
-- [Yap Lite 0.6.5](https://github.com/Eweyhen/Yap/releases/tag/v0.6.5-lite) runs inside Chrome. It does not require a Windows installer.
+- [Full Yap 0.8.1](https://github.com/Eweyhen/Yap/releases/tag/v0.8.1) updates both the Chrome extension and Windows companion. Install both under the same Windows account. Report migration or decryption failures without attaching your learning files. Include the release tag and whether you updated both files.
+- [Yap Lite 0.6.6](https://github.com/Eweyhen/Yap/releases/tag/v0.6.6-lite) runs inside Chrome. It does not require a Windows installer.
 - For GitHub downloads, compare the SHA-256 of each file with its release notes. If it differs, do not run or load that file. The Windows installer is unsigned. A matching checksum alone does not verify the publisher’s identity.
+
+## Model integrity and local data
+
+Full Yap 0.8.1 protects stored learning with current-user Windows DPAPI. Software running under the same account may still access it. Model checks verify existing downloads. Older offline speech installations acquire verification records at the next successful online check.
+
+Lite 0.6.6 verifies downloaded files against pinned SHA-256 values and rechecks each file on first use after seven days. Routine startup checks may miss same-size damage between full checks. Stop translation and use **Settings → Check for missing files** to verify immediately. If verification repeatedly fails, stop using the affected model and report the error privately.
 
 ## What to include
 
