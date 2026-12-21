@@ -1,6 +1,6 @@
 # Privacy policy
 
-Applies to Yap Lite and Yap for Windows. Reviewed for Lite 0.6.5 and Windows 0.8.0.
+Applies to Yap Lite and Yap for Windows. Reviewed for Lite 0.6.6 and Windows 0.8.1.
 
 Translation happens on your device. You can use Yap without creating a Yap account. Yap Lite processes audio and text inside Chrome. Yap for Windows sends audio and text to its companion on the same computer. Yap does not send those materials to the developer or to an online translation service.
 
@@ -16,6 +16,8 @@ In the extension, choose which parts of Twitch to translate. You can turn off na
 
 ## Local storage and deletion
 
+Lite 0.6.6 stores local verification timestamps for cached model files. It verifies their contents on download, during manual checks and on first use after seven days. Windows 0.8.1 records file sizes, modification times and verification information for speech model files. Checking local files does not send their contents to the developer. Updates and repairs can contact the download hosts below.
+
 Chrome stores language and model preferences, display settings, update dates and local session state. Yap Lite stores downloaded model files in Chrome and keeps up to 150 recent diagnostic events locally. Auto configure runs a local CPU test and checks available browser storage. The Windows companion stores language models, hardware information used to suggest a profile, and rotating diagnostic logs. Logs can include model names, language codes, timings, device details, local paths and errors. They are capped at about 950 MiB, with older files removed first. Review any exported log before sharing it.
 
 Yap processes audio in short segments and uses temporary text and translation data during a session. It does not maintain an audio archive or a conversation history. Stop translation to end capture and release active models. To clear local data, remove the extension in Chrome and, for the Windows edition, uninstall the companion in Windows Settings. Delete exported diagnostics and downloaded installers separately.
@@ -29,6 +31,8 @@ In Windows 0.8.0, **Suggest translations** uses your local model to generate up 
 **All training data stays on your device.** Yap never sends your examples or learned weights to the developer, to a cloud service or to other users. Training only affects your local installation. The trainer saves a separate layer of learned weights and hashed text features for your selected translation model. It does not save a history of the original examples. Close the training tab to clear its form. Treat the learned files as private because they can reflect your examples. Chrome profiles that use the same Windows companion share its personalization.
 
 In Windows 0.8.0, training adds to existing learning for the selected model. The trainer uses a hash of your source text to recognize repeated examples. A new correction for the same source and language direction updates that preference while keeping unrelated corrections. Earlier versions replaced the learned layer on each run. Model updates can make saved learning incompatible without deleting it.
+
+**Windows 0.8.1 and later** encrypt saved learning (weights and hashed features) using Windows Data Protection API (DPAPI) for the current Windows account. The installer migrates existing learning during upgrade. Older versions cannot read this encrypted data. Encryption does not prevent access by software running under the same account. This protection covers saved learning only. Settings, model downloads and diagnostic logs are separate.
 
 **Deletion controls.** Reset learning erases all learned layers. Remove models keeps them unless you also select reset. Uninstall Yap completely removes the companion, downloaded models, learning and logs, then removes the extension. Removing the extension through Chrome alone leaves the Windows files in place.
 
