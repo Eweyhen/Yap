@@ -1,8 +1,18 @@
 # Privacy policy
 
-Applies to Yap Lite and Yap for Windows. Reviewed for Lite 0.6.6 and Windows 0.8.1.
+Applies to Yap Lite and Yap for Windows. Optional cloud translation is available in Lite 0.6.9 and full Yap 0.8.4. Earlier releases process translations locally.
 
-Translation happens on your device. You can use Yap without creating a Yap account. Yap Lite processes audio and text inside Chrome. Yap for Windows sends audio and text to its companion on the same computer. Yap does not send those materials to the developer or to an online translation service.
+Yap runs on your device by default. You do not need a Yap account. Lite runs inside Chrome. Full Yap uses a Windows companion on the same computer. The developer does not receive your translation requests, API keys, audio or training records.
+
+## Optional cloud translation
+
+Open **Settings → Cloud API Link** to choose [Microsoft Translator](https://privacy.microsoft.com/en-us/privacystatement), [Google Translate](https://cloud.google.com/terms/cloud-privacy-notice) ([translation data use](https://cloud.google.com/translate/data-usage)), [DeepL](https://www.deepl.com/en/privacy), [MyMemory](https://translated.com/confidentiality) or a compatible custom HTTPS service. Review the selected provider’s policy before enabling it. A custom provider controls its own use and retention of data. Only use an endpoint you trust.
+
+Testing a connection sends “Hello” and, if required, your API key to that provider. Enabling the connection separately lets you choose subtitle transcripts, incoming messages, drafts you explicitly translate, and page text including names, titles, rules and panels. These can contain personal information or private communications. Selected text, language codes and any required credentials go directly to the chosen provider over HTTPS for translation. The provider can see your IP address and request metadata. MyMemory receives the text in the request URL, which can appear in logs. Avoid sharing sensitive information. Providers may charge for usage. Audio and training records remain local.
+
+**Disconnect cloud** stops new cloud requests and clears the active connection. Stopping a stream ends capture but leaves the connection available for the browser session. The key is kept in Chrome session memory by default. **Remember API key** saves one passphrase-encrypted connection locally in the browser profile. Yap does not save the passphrase. After restarting Chrome, unlock and confirm before using the connection again. **Forget API key** removes the stored connection and disconnects it. It cannot revoke a provider key, cancel billing or delete data the provider already received. Manage provider access separately in Chrome.
+
+MyMemory needs no key. Yap stores a local count and reset time to estimate its 5,000-character daily allowance. This count includes connection tests and may include failed requests. Yap falls back to local translation when the allowance is exhausted or the provider reports a limit. Other apps can use the same provider allowance.
 
 ## What Yap reads
 
@@ -16,7 +26,7 @@ In the extension, choose which parts of Twitch to translate. You can turn off na
 
 ## Local storage and deletion
 
-Lite 0.6.6 stores local verification timestamps for cached model files. It verifies their contents on download, during manual checks and on first use after seven days. Windows 0.8.1 records file sizes, modification times and verification information for speech model files. Checking local files does not send their contents to the developer. Updates and repairs can contact the download hosts below.
+Lite 0.6.6 and later store local verification timestamps for cached model files. It verifies their contents on download, during manual checks and on first use after seven days. Windows 0.8.1 records file sizes, modification times and verification information for speech model files. Checking local files does not send their contents to the developer. Updates and repairs can contact the download hosts below.
 
 Chrome stores language and model preferences, display settings, update dates and local session state. Yap Lite stores downloaded model files in Chrome and keeps up to 150 recent diagnostic events locally. Auto configure runs a local CPU test and checks available browser storage. The Windows companion stores language models, hardware information used to suggest a profile, and rotating diagnostic logs. Logs can include model names, language codes, timings, device details, local paths and errors. They are capped at about 950 MiB, with older files removed first. Review any exported log before sharing it.
 
