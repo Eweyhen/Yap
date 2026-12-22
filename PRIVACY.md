@@ -1,6 +1,6 @@
 # Privacy policy
 
-Applies to Yap Lite and Yap for Windows. Optional cloud translation is available in Lite 0.6.10 and full Yap 0.8.4. The previously published Lite 0.6.6 and full Yap 0.8.1 process translations locally.
+Applies to Yap Lite and Yap for Windows. Optional cloud translation is available from Lite 0.6.10 and full Yap 0.8.4 onward. The previously published Lite 0.6.6 and full Yap 0.8.1 process translations locally.
 
 Yap runs on your device by default. You do not need a Yap account. Lite runs inside Chrome. Full Yap uses a Windows companion on the same computer. The developer does not receive your translation requests, API keys, audio or training records.
 
@@ -16,6 +16,10 @@ MyMemory needs no key. Yap stores a local count and reset time to estimate its 5
 
 ## What Yap reads
 
+**Optional preloading in full 0.9.0 and Lite 0.6.11** uses Twitch tab presence to prepare local files or models. It defaults to off. Preloading alone does not capture audio, translate chat or send stream content to a provider. Stop or close the last Twitch tab to release loaded models. Downloaded files and local caches, including the Windows CUDA cache, can remain for reuse.
+
+During translation, Yap can read Twitch display names and handles to show readable names. Local rules check selected terms and formatting. Both editions may use Chrome’s on-device translator. A rejected cloud result can be retried locally. The provider has already received the text for that request.
+
 Yap checks the tab address to enable its controls on Twitch and stop translation when you leave. When you start listening, it captures that tab’s audio, including other sounds played by the tab. It does not request your microphone or webcam.
 
 Depending on your settings, Yap reads visible chat messages, names, channel titles, rules, About text and panels. It may use page text and speech to detect a language. Twitch usernames and display names can identify people. Yap reads them to translate names when that feature is enabled. Messages and speech can also contain personal information. The developer does not receive a list of viewers or speakers. Translations appear in your local view. When you request draft translation, Yap reads your draft and tries to place the result in the Twitch editor. If Twitch rejects the edit, Yap can show the translation for manual pasting. Review it before sending. Twitch can access text in its own editor. Yap does not send chat messages for you.
@@ -26,7 +30,7 @@ In the extension, choose which parts of Twitch to translate. You can turn off na
 
 ## Local storage and deletion
 
-Lite versions from 0.6.6 onward store local verification timestamps for cached model files. It verifies their contents on download, during manual checks and on first use after seven days. Windows 0.8.1 records file sizes, modification times and verification information for speech model files. Checking local files does not send their contents to the developer. Updates and repairs can contact the download hosts below.
+Lite versions from 0.6.6 onward store local verification timestamps for cached model files. It verifies their contents on download, during manual checks and on first use after seven days. Windows 0.8.1 and later record file sizes, modification times and verification information for speech model files. Checking local files does not send their contents to the developer. Updates and repairs can contact the download hosts below.
 
 Chrome stores language and model preferences, display settings, update dates and local session state. Yap Lite stores downloaded model files in Chrome and keeps up to 150 recent diagnostic events locally. Auto configure runs a local CPU test and checks available browser storage. The Windows companion stores language models, hardware information used to suggest a profile, and rotating diagnostic logs. Logs can include model names, language codes, timings, device details, local paths and errors. They are capped at about 950 MiB, with older files removed first. Review any exported log before sharing it.
 
@@ -36,11 +40,11 @@ Yap processes audio in short segments and uses temporary text and translation da
 
 Full Yap for Windows 0.7.0 and later lets you personalize your downloaded translation model. Training only runs when you choose Train on this device in Settings → Training & maintenance. The public trainer uses only the language pairs, source messages and preferred translations you enter there. It does not automatically collect your chats, keystrokes, drafts or audio for training. Yap Lite has no training feature.
 
-In Windows 0.8.0, **Suggest translations** uses your local model to generate up to three alternatives and translate them back into the source language. Chrome stores your style preferences separately for each translation direction. Requesting suggestions, reviewing them or editing the form does not train the model.
+From Windows 0.8.0 onward, **Suggest translations** uses your local model to generate up to three alternatives and translate them back into the source language. Chrome stores your style preferences separately for each translation direction. Requesting suggestions, reviewing them or editing the form does not train the model.
 
 **All training data stays on your device.** Yap never sends your examples or learned weights to the developer, to a cloud service or to other users. Training only affects your local installation. The trainer saves a separate layer of learned weights and hashed text features for your selected translation model. It does not save a history of the original examples. Close the training tab to clear its form. Treat the learned files as private because they can reflect your examples. Chrome profiles that use the same Windows companion share its personalization.
 
-In Windows 0.8.0, training adds to existing learning for the selected model. The trainer uses a hash of your source text to recognize repeated examples. A new correction for the same source and language direction updates that preference while keeping unrelated corrections. Earlier versions replaced the learned layer on each run. Model updates can make saved learning incompatible without deleting it.
+From Windows 0.8.0 onward, training adds to existing learning for the selected model. The trainer uses a hash of your source text to recognize repeated examples. A new correction for the same source and language direction updates that preference while keeping unrelated corrections. Earlier versions replaced the learned layer on each run. Model updates can make saved learning incompatible without deleting it.
 
 **Windows 0.8.1 and later** encrypt saved learning (weights and hashed features) using Windows Data Protection API (DPAPI) for the current Windows account. The installer migrates existing learning during upgrade. Older versions cannot read this encrypted data. Encryption does not prevent access by software running under the same account. This protection covers saved learning only. Settings, model downloads and diagnostic logs are separate.
 
