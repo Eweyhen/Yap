@@ -1,6 +1,6 @@
 # Privacy policy
 
-Applies to Yap Lite and Yap for Windows. Optional cloud translation is available in Lite 0.6.9 and full Yap 0.8.4. Earlier releases process translations locally.
+Applies to Yap Lite and Yap for Windows. Optional cloud translation is available in Lite 0.6.10 and full Yap 0.8.4. The previously published Lite 0.6.6 and full Yap 0.8.1 process translations locally.
 
 Yap runs on your device by default. You do not need a Yap account. Lite runs inside Chrome. Full Yap uses a Windows companion on the same computer. The developer does not receive your translation requests, API keys, audio or training records.
 
@@ -26,7 +26,7 @@ In the extension, choose which parts of Twitch to translate. You can turn off na
 
 ## Local storage and deletion
 
-Lite 0.6.6 and later store local verification timestamps for cached model files. It verifies their contents on download, during manual checks and on first use after seven days. Windows 0.8.1 records file sizes, modification times and verification information for speech model files. Checking local files does not send their contents to the developer. Updates and repairs can contact the download hosts below.
+Lite versions from 0.6.6 onward store local verification timestamps for cached model files. It verifies their contents on download, during manual checks and on first use after seven days. Windows 0.8.1 records file sizes, modification times and verification information for speech model files. Checking local files does not send their contents to the developer. Updates and repairs can contact the download hosts below.
 
 Chrome stores language and model preferences, display settings, update dates and local session state. Yap Lite stores downloaded model files in Chrome and keeps up to 150 recent diagnostic events locally. Auto configure runs a local CPU test and checks available browser storage. The Windows companion stores language models, hardware information used to suggest a profile, and rotating diagnostic logs. Logs can include model names, language codes, timings, device details, local paths and errors. They are capped at about 950 MiB, with older files removed first. Review any exported log before sharing it.
 
