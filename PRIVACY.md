@@ -16,7 +16,11 @@ MyMemory needs no key. Yap stores a local count and reset time to estimate its 5
 
 ## What Yap reads
 
-**Optional preloading in full 0.9.0 and Lite 0.6.11** uses Twitch tab presence to prepare local files or models. It defaults to off. Preloading alone does not capture audio, translate chat or send stream content to a provider. Stop or close the last Twitch tab to release loaded models. Downloaded files and local caches, including the Windows CUDA cache, can remain for reuse.
+**Optional model preloading and translation pre-cache in Full 0.9.1 and Lite 0.6.12** are off by default. Model preloading uses Twitch tab presence to prepare files or models. Selecting Light or Full translation pre-cache also enables full model preloading. Before you turn on visible translation, Light can read and translate visible channel titles, rules, About text and panels. Full also processes up to 50 eligible recent public chat messages, which may contain personal information. Both use local translation, skip categories assigned to a cloud provider, and exclude the draft editor. The temporary pre-cache is held in memory. Changing channel, disabling pre-cache or releasing resources clears it. Neither mode starts audio capture.
+
+Auto can use Twitch language tags, visible text, and locally classified public chat when enabled. While listening, it can identify speech outside your enabled languages. A suggestion can show the language and how it was detected. Approving saves that language to your local settings. Dismissing it leaves your selections unchanged.
+
+Stop ends listening. If preloading is enabled, the selected models or file cache can stay ready and optional text preparation can resume. Choose **Release local resources** or close all Twitch tabs to unload models. Downloaded files and system caches can remain for reuse.
 
 During translation, Yap can read Twitch display names and handles to show readable names. Local rules check selected terms and formatting. Both editions may use Chrome’s on-device translator. A rejected cloud result can be retried locally. The provider has already received the text for that request.
 
@@ -34,7 +38,7 @@ Lite versions from 0.6.6 onward store local verification timestamps for cached m
 
 Chrome stores language and model preferences, display settings, update dates and local session state. Yap Lite stores downloaded model files in Chrome and keeps up to 150 recent diagnostic events locally. Auto configure runs a local CPU test and checks available browser storage. The Windows companion stores language models, hardware information used to suggest a profile, and rotating diagnostic logs. Logs can include model names, language codes, timings, device details, local paths and errors. They are capped at about 950 MiB, with older files removed first. Review any exported log before sharing it.
 
-Yap processes audio in short segments and uses temporary text and translation data during a session. It does not maintain an audio archive or a conversation history. Stop translation to end capture and release active models. To clear local data, remove the extension in Chrome and, for the Windows edition, uninstall the companion in Windows Settings. Delete exported diagnostics and downloaded installers separately.
+Yap processes audio in short segments and uses temporary text and translation data during a session. It does not maintain an audio archive or a conversation history. Use Stop to end audio capture and Release local resources to unload models. To clear local data, remove the extension in Chrome and, for the Windows edition, uninstall the companion in Windows Settings. Delete exported diagnostics and downloaded installers separately.
 
 ## Optional on-device model training
 

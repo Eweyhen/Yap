@@ -1,4 +1,4 @@
-# Performance and compatibility • Full Yap 0.9.0 and Yap Lite 0.6.11
+# Yap performance and compatibility
 
 > [!IMPORTANT]
 > **AMD GPU support is experimental.** Testing was limited to the integrated Radeon graphics on a Ryzen 7 9800X3D. Vulkan text translation worked there. Speech recognition on this path runs on the CPU. Dedicated Radeon performance, stability and compatibility remain unverified. Comprehensive testing is pending and will be guided by community feedback.
@@ -6,6 +6,89 @@
 > [Share compatibility feedback](https://github.com/Eweyhen/Yap/issues) with your GPU, driver, Windows version, model choices and symptoms. Omit personal details, API keys, chat transcripts and training data. [Report security issues privately](https://github.com/Eweyhen/Yap/security/advisories/new).
 
 [Release history](CHANGELOG.md) · [Setup and troubleshooting](README.md)
+
+## Full 0.9.1 and Lite 0.6.12
+
+### Language detection results
+
+| Test | Full Yap | Yap Lite |
+|---|---|---|
+| Five language tags in Chrome fixtures | 5/5 | 5/5 |
+| Speech-only prompts on 15 synthetic clips | 5/5 languages | 3/5 languages |
+| English catalog labels matched | 101/101 | 97/97 |
+
+Speech-only tests used three short clips per language. Full used Whisper Large v3 on CPU. Lite used Whisper Small in WebAssembly and missed French and Portuguese. No incorrect prompt appeared in these trials. These small tests do not establish general accuracy.
+
+On five live Twitch streams in a Windows development build, we observed tag prompts for Spanish, French, Italian and Portuguese. German captions were already translating when checked, so we could not verify that prompt.
+
+| Language | Large v3 correct top choices | Earlier Full prompt | New Full prompt | Lite Small prompt | New tag prompt |
+|---|---:|---|---|---|---|
+| German | 3/3 | Yes | Yes | Yes | Yes |
+| Spanish | 3/3 | Yes | Yes | Yes | Yes |
+| French | 2/3 | No | Yes | No | Yes |
+| Italian | 3/3 | Yes | Yes | Yes | Yes |
+| Brazilian Portuguese | 2/3 | Yes | Yes | No | Yes |
+
+We used the same 15 eSpeak NG samples, up to 2.5 seconds each, and replayed the model outputs through isolated worker sessions. The Windows test used CPU INT8. Lite used its own quantized Small model in Node with WebAssembly. The earlier Lite simulation reused Full's detections, so it gives no independent Small baseline. Large v3 still made 13/15 correct first choices. French now triggers because the two matching scores of 99% and 56.41% average above 75%. Tags improved from 0/5 to 5/5 in separate tests. Browser fixtures verified five tags in the content scripts. English label checks cover catalog mapping only. Live Portuguese used a Brazilian channel with the general Portuguese tag.
+
+## Full pre-caching reduced the wait for 50 chat messages by 77%
+
+On a live Twitch stream, the latest test build displayed translations for 50 messages in **1.56 seconds with Full pre-caching** versus **6.76 seconds with pre-caching off**. Both Full runs served all 50 measured messages from the local cache.
+
+These times start when you turn on translation. Full does work ahead of time, so the benefit is greatest when you spend a few seconds watching before switching translation on.
+
+### Latest live comparison
+
+| Time after turning on translation | Off | Full | Less time |
+|---|---:|---:|---:|
+| First chat message | 812 ms | 510 ms | 37% |
+| 10 chat messages | 1.74 s | 0.69 s | 60% |
+| 50 chat messages | 6.76 s | 1.56 s | 77% |
+| 70 page text fragments | 110 ms | 41 ms | 63% |
+
+### What changed
+
+- Yap now looks for up to 50 eligible messages. Emote-only rows no longer take up translation slots.
+- Yap translates the text around mentions, links and emotes while preserving those elements. A message counts as ready only when all selected phrases pass validation.
+- Shorter pauses between background requests reduce preparation time while audio is off. Listening retains the previous pacing.
+
+| Development stage | Average background preparation | Chat coverage |
+|---|---:|---:|
+| Original | 25.55 s | 39 prepared entries |
+| Shorter pauses | 9.39 s | 36 prepared entries |
+| Eligible-message selection | 11.27 s | 50 complete messages |
+
+The latest build took **56% less preparation time** than the original. The earlier counters measured entries. Only the latest benchmark verified cache hits against individual displayed messages. The preparation window includes about three seconds to confirm stable counts.
+
+### How we tested
+
+Full Yap for Windows on a Ryzen 7 9800X3D, GeForce RTX 5080 16 GB, 32 GB DDR5 and NVMe storage. Chrome on Windows 11 Pro. Local models were already loaded for both settings, audio capture was off, and chat and page translation started together. Each stage used four runs on the same channel in the order Off, Full, Full, Off. Each table value averages two runs per setting.
+
+We timed translation markers and page text changes in the browser. In the latest comparison, 50 of 50 measured chat rows and 70 of 71 candidate page fragments changed in every run. Background preparation uses local processing and can increase CPU and GPU usage.
+
+Live messages changed between runs. These measurements cover a warm repeat visit on one computer. Cold startup, new incoming messages, subtitles and Yap Lite may perform differently. The model and quality checks stayed the same. Translation accuracy was not independently graded.
+
+### Other checks
+
+Lite prepared 50 eligible chat rows with 52 fragments in a browser fixture. Tests covered local cache reuse, mixed batches, row isolation, resource release, no pre-cache audio capture, language approval and dismissal, and translation quality guards. Windows installer verification ran in isolation. These checks do not predict performance on every device.
+
+### Recommended hardware for Full Yap
+
+For live Twitch use, start with **Balanced** on a modern six-core CPU, 16 GB of RAM and an NVIDIA GPU with 8 GB of VRAM. Use **Auto configure** to check your system. These are planning recommendations based on model memory estimates and the tested PC. We have not benchmarked every configuration.
+
+| Profile | Models | CPU cores | System RAM | NVIDIA VRAM | Estimated model VRAM |
+|---|---|---:|---:|---:|---:|
+| Light | Whisper Tiny + 1.8B Q4 | 4+ | 16 GB | 6 GB | 2.0–2.9 GB |
+| Balanced | Whisper Small + 1.8B Q8 | 6+ | 16 GB | 8 GB | 3.3–4.7 GB |
+| Quality | Whisper Large v3 + Hy-MT3 7B | 8+ | 32 GB | 16 GB | 8.1–11.4 GB |
+
+Use Windows 11 x64, a current Chrome build and an SSD with at least 25 GB free for one profile, installation and update space. Allow more for multiple models. Leave memory available for Chrome, video playback and games. If games stutter, lower the profile or turn preloading off.
+
+The reference PC used a Ryzen 7 9800X3D, RTX 5080 16 GB, 32 GB DDR5 and NVMe storage. AMD Vulkan text acceleration is experimental. Testing was limited to the integrated Radeon graphics on that CPU. AMD uses CPU speech recognition. Dedicated Radeon testing is pending community feedback. CPU-only users should start with Light and expect higher latency.
+
+## Historical results for Full 0.9.0 and Lite 0.6.11
+
+The following Stop behavior predates the separate Release local resources control.
 
 ## Changes
 

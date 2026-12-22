@@ -2,6 +2,35 @@
 
 [Benchmarks and test methods](BENCHMARKS.md) · [Setup](README.md) · [Privacy](PRIVACY.md) · [Security](SECURITY.md)
 
+## [Full Yap 0.9.1](https://github.com/Eweyhen/Yap/releases/tag/v0.9.1) and [Lite 0.6.12](https://github.com/Eweyhen/Yap/releases/tag/v0.6.12-lite)
+
+- **Auto language suggestions.** When listening in Auto, Yap can offer to enable a supported language from a Twitch tag, public chat evidence or two agreeing speech clips. One clip must score at least 85%, both at least 55%, and the average at least 75% within 20 seconds. Weak evidence alone cannot enable a language. Choose **Enable** or **Not now**. Bundled languages need no separate download.
+- **Optional translation pre-cache.** Off by default. Light prepares visible titles, rules, About text and panels. Full also prepares up to 50 eligible recent public chat messages. These options turn on full model preload and use extra resources. They skip drafts and cloud-enabled categories. Check readiness in Settings.
+- **Controls and settings.** Settings are grouped by task. Start and Stop share a position. Stop ends listening and keeps the selected preload level. Release local resources unloads models and pauses preloading. Text-only mode no longer shows a redundant Stop button.
+- **Page and chat fixes.** Prepared text is reused on the matching channel. Links, mentions and emotes keep their place. Improved handling of duplicate draft buttons and mixed-language text.
+
+Update both the Windows installer and Chrome extension for Full. Lite needs only the browser ZIP. [Setup and hardware](README.md#recommended-hardware-for-full-yap) · [Live and controlled results](BENCHMARKS.md)
+
+### Language detection results
+
+| Test | Full Yap | Yap Lite |
+|---|---|---|
+| Five language tags in Chrome fixtures | 5/5 | 5/5 |
+| Speech-only prompts on 15 synthetic clips | 5/5 languages | 3/5 languages |
+| English catalog labels matched | 101/101 | 97/97 |
+
+Speech-only tests used three short clips per language. Full used Whisper Large v3 on CPU. Lite used Whisper Small in WebAssembly and missed French and Portuguese. No incorrect prompt appeared in these trials. These small tests do not establish general accuracy.
+
+On five live Twitch streams in a Windows development build, we observed tag prompts for Spanish, French, Italian and Portuguese. German captions were already translating when checked, so we could not verify that prompt.
+
+### SHA-256 for these builds
+
+```text
+db33736c90049130ca885005a61358304333eb069b443e7cdf90eb29d9a226b9  YapSetup.exe
+19197445994010e33ddc75d86d2c6ce89bd8ff26c27d65a7086e3f08589f96cc  Yap-Extension.zip
+21089cdb05fa02d0943d94d0d806b67d2cbd93f7dec3726bfc8afdd268dad645  Yap-Lite-0.6.12.zip
+```
+
 ## [Full Yap 0.9.0](https://github.com/Eweyhen/Yap/releases/tag/v0.9.0)
 
 **Windows x64 preview. Download both YapSetup.exe and Yap-Extension.zip.** The installer is unsigned and contains readable Python components. Windows cannot verify its publisher. Check both files below and install only if you trust the source.
