@@ -6,7 +6,7 @@
 
 Follow live streams with translated captions, read Twitch chat in your language and translate your replies before sending. Speech stays on your device. Text translation runs locally by default, with optional cloud providers. Choose one edition at a time.
 
-[![Support YAP](https://img.shields.io/badge/Support%20YAP-772CE8?style=for-the-badge)](https://paypal.me/Kyle9019)　[Read the mission statement](#why-i-built-yap)
+[![Support YAP](https://img.shields.io/badge/Support%20YAP-772CE8?style=for-the-badge)](https://paypal.me/Kyle9019)　[Read the mission statement](#our-mission)
 
 YAP is free and always will be. If you enjoy using it and would like to support continued development, you can make an optional contribution through PayPal. Every contribution is appreciated, and none is expected.
 
@@ -31,35 +31,62 @@ These are manual downloads. The GitHub preview may be newer than the version ava
 
 Save unsent drafts before updating. For either unpacked edition, click **Reload** at `chrome://extensions` and refresh Twitch. Chrome Web Store installations update through Chrome.
 
-## Why I built YAP
+## Our Mission
 
-**My mission is to help people join the Twitch communities they love, whatever language they speak.**
+YAP exists to bring people together through the games they love, regardless of the language they speak.
 
-I play *Monster Hunter*, and some of my favorite streamers live halfway around the world. I could follow the hunt just fine. What I missed was the conversation. I wanted to know what made the streamer laugh, what everyone in chat was talking about, and how the streamer responded when I wrote something.
+We believe that everyone should have the opportunity to discover new streamers, experience different cultures, and participate in communities around the world. Speaking a different language shouldn't prevent someone from sharing a laugh, celebrating a victory, offering encouragement, or making a new friend.
 
-I used to keep a translation tab open. I’d type a message, translate it, copy it, and paste it into Twitch. Then I’d have to do the whole thing in reverse for every reply. And if the streamer answered out loud, I was still lost.
+YAP aims to make those interactions feel natural, effortless, and respectful of the communities we visit.
 
-I wanted to stay in the stream and be part of the conversation. That’s why I built YAP.
+## Why I Created YAP
 
-### A guest in someone else’s community
+As someone who enjoys playing and watching games like *Monster Hunter*, I've always appreciated how gaming brings together people from all over the world.
 
-When I visit a stream, I think of myself as a guest in someone’s home. I read the rules, get a feel for the community, and try to speak the language people use there. YAP lets me follow along in my own language and reply in theirs.
+I found myself watching incredibly entertaining streamers from different countries. While I could enjoy their gameplay, I often felt disconnected from their communities. I wanted to understand their reactions, follow conversations in chat, and participate myself.
 
-I want anyone who loves a game to feel comfortable joining in, even if the only language they speak is their own. My hope is that YAP becomes the first tool Twitch viewers reach for when they discover a streamer they’d love to understand.
+Traditional translation tools helped, but constantly switching tabs, translating messages, copying and pasting, and manually translating responses made participating cumbersome. Other solutions existed, but none offered the experience I was looking for.
 
-### What you can count on
+So I decided to create something myself.
 
-- **YAP will always be free.** Donations are optional. If you choose a third-party cloud translation service, that provider may charge for its use.
-- **Your privacy matters.** I don’t collect usage analytics or system telemetry. Translation runs on your device by default. The [privacy policy](PRIVACY.md) explains what happens when you download updates or choose a cloud provider.
-- **Your feedback guides development.** YAP is a hobby project. If something gets in the way of enjoying a stream, or you have an idea that would make it better, [tell me on GitHub](https://github.com/Eweyhen/Yap/issues). Please [report security concerns privately](https://github.com/Eweyhen/Yap/security/advisories/new).
+## Respecting the Communities We Visit
 
-### Built with AI, inspired by people
+I believe that when we enter someone else's community, we're guests in their home.
 
-I started with no coding experience. I knew what I wanted to build, and I used AI throughout development to bring that idea to life.
+Just as we would respect the rules of someone's house, we should respect the language and culture of the communities we visit.
 
-If YAP helps you cheer someone on during a tough hunt, understand their reply, and come back the next day because you’ve made a friend, it’s done what I hoped it would do.
+YAP is designed to help viewers communicate in the language of the community they're joining, while allowing them to understand conversations in their own.
+
+The goal is to make it easier to participate without expecting an entire community to accommodate us.
+
+## My Commitments
+
+**Free, always.**  
+YAP will always be free. Optional donations may help support its continued development, but access to YAP will never depend on your ability to pay. Optional third-party cloud translation services may have their own costs.
+
+**Privacy by design.**  
+I have no interest in collecting your personal information, tracking your activity, or monetizing your data. YAP prioritizes on-device processing and gives you control over how your translations are handled.
+
+**Community-driven improvement.**  
+YAP is a hobby project built around a genuine passion for gaming and connecting with others. If you have suggestions, encounter problems, or have ideas that could improve YAP, I encourage you to share them on GitHub.
+
+## Built With AI, Inspired by People
+
+I have no formal programming experience.
+
+I'm simply someone who had an idea, a vision for what I wanted to accomplish, and access to artificial intelligence that helped me bring that vision to life.
+
+YAP was developed entirely with the assistance of AI. I hope it demonstrates how this technology can empower ordinary people to create something meaningful and make the world feel a little smaller.
+
+If YAP helps someone discover a new favorite streamer, participate in a conversation they otherwise couldn't, or make a friend on the other side of the world, then it has accomplished what I set out to do.
+
+---
+
+**We may speak different languages, but we love the same games.**
 
 *— Creator of YAP*
+
+---
 
 ## What’s new
 
