@@ -86,7 +86,7 @@ If YAP helps someone discover a new favorite streamer, participate in a conversa
 
 **We may speak different languages, but we love the same games.**
 
-*— Creator of YAP*
+*Kyle - Creator of YAP*
 
 ---
 
