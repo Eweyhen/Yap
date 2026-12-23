@@ -1,10 +1,14 @@
 ![Yap](yap.png)
 
-# Yap for Twitch
+# YAP — Translating language barriers into communities.
 
 > **AI disclosure** — Yap and Yap Lite were developed with assistance from GPT 6.3 Astra.
 
 Follow live streams with translated captions, read Twitch chat in your language and translate your replies before sending. Speech stays on your device. Text translation runs locally by default, with optional cloud providers. Choose one edition at a time.
+
+[![Support YAP](https://img.shields.io/badge/Support%20YAP-772CE8?style=for-the-badge)](https://paypal.me/Kyle9019)　[Read the mission statement](#why-i-built-yap)
+
+YAP is free and always will be. If you enjoy using it and would like to support continued development, you can make an optional contribution through PayPal. Every contribution is appreciated, and none is expected.
 
 ## [Install Yap Lite from the Chrome Web Store](https://chromewebstore.google.com/detail/oglcojelbpihofljlmlanmipoaldikbn)
 
@@ -26,6 +30,36 @@ These are manual downloads. The GitHub preview may be newer than the version ava
 **Upgrading Lite?** Replace the contents of your unpacked Lite folder with the extracted ZIP. No Windows installer is needed.
 
 Save unsent drafts before updating. For either unpacked edition, click **Reload** at `chrome://extensions` and refresh Twitch. Chrome Web Store installations update through Chrome.
+
+## Why I built YAP
+
+**My mission is to help people join the Twitch communities they love, whatever language they speak.**
+
+I play *Monster Hunter*, and some of my favorite streamers live halfway around the world. I could follow the hunt just fine. What I missed was the conversation. I wanted to know what made the streamer laugh, what everyone in chat was talking about, and how the streamer responded when I wrote something.
+
+I used to keep a translation tab open. I’d type a message, translate it, copy it, and paste it into Twitch. Then I’d have to do the whole thing in reverse for every reply. And if the streamer answered out loud, I was still lost.
+
+I wanted to stay in the stream and be part of the conversation. That’s why I built YAP.
+
+### A guest in someone else’s community
+
+When I visit a stream, I think of myself as a guest in someone’s home. I read the rules, get a feel for the community, and try to speak the language people use there. YAP lets me follow along in my own language and reply in theirs.
+
+I want anyone who loves a game to feel comfortable joining in, even if the only language they speak is their own. My hope is that YAP becomes the first tool Twitch viewers reach for when they discover a streamer they’d love to understand.
+
+### What you can count on
+
+- **YAP will always be free.** Donations are optional. If you choose a third-party cloud translation service, that provider may charge for its use.
+- **Your privacy matters.** I don’t collect usage analytics or system telemetry. Translation runs on your device by default. The [privacy policy](PRIVACY.md) explains what happens when you download updates or choose a cloud provider.
+- **Your feedback guides development.** YAP is a hobby project. If something gets in the way of enjoying a stream, or you have an idea that would make it better, [tell me on GitHub](https://github.com/Eweyhen/Yap/issues). Please [report security concerns privately](https://github.com/Eweyhen/Yap/security/advisories/new).
+
+### Built with AI, inspired by people
+
+I started with no coding experience. I knew what I wanted to build, and I used AI throughout development to bring that idea to life.
+
+If YAP helps you cheer someone on during a tough hunt, understand their reply, and come back the next day because you’ve made a friend, it’s done what I hoped it would do.
+
+*— Creator of YAP*
 
 ## What’s new
 
