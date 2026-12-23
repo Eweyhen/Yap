@@ -2,6 +2,40 @@
 
 [Benchmarks and test methods](BENCHMARKS.md) · [Setup](README.md) · [Privacy](PRIVACY.md) · [Security](SECURITY.md)
 
+## [Full Yap 0.10.0](https://github.com/Eweyhen/Yap/releases/tag/v0.10.0) · Windows
+
+**Coming from 0.9.1 or earlier?** Install both [YapSetup.exe](https://github.com/Eweyhen/Yap/releases/download/v0.10.0/YapSetup.exe) and [Yap-Extension.zip](https://github.com/Eweyhen/Yap/releases/download/v0.10.0/Yap-Extension.zip) once to get the new updater. Save drafts, stop translation and release local resources. Choose **Install or repair** using the same Windows account. Extract the extension into your existing unpacked folder, reload Yap at `chrome://extensions` and refresh Twitch. Keep the same Chrome profile and folder to retain your settings and training.
+
+**Windows preview.** The installer is unsigned and includes readable Python. Windows cannot verify its publisher. Only run it if you trust the source. Compare the SHA-256 values below before installing.
+
+### What changed
+
+- **Settings → Updates** brings app and model controls together. Each has its own automatic switch and manual check. The panel also shows the installed version, last verified app check, model dates and six-month model alerts.
+- **App updates** default to automatic. Yap checks GitHub daily while Chrome is open, even without a Twitch tab. Compatible updates install when idle and reload the extension. Stop translation and release preloaded resources if an update is waiting. Choose the unpacked extension folder when prompted.
+- **Model updates** stay independent. Automatic checks run at Chrome startup when configured and idle. Existing choices are preserved.
+- **Update protection** includes HTTPS, a signed release manifest, package size and SHA-256 verification, version checks and rollback on installation errors. Updates replace managed program files and leave local training and settings in place.
+- **Progress and recovery** show the current stage and distinguish missing signed releases from other failures. Major runtime changes can still require a new installer.
+
+### Which files do I need?
+
+Use the installer and extension ZIP above. Yap reads `Yap-update.signed` and `Yap-update.zip` automatically. Leave those files packaged. `YapSetup.sha256` is the installer checksum. Yap Lite and the Chrome Web Store release are unchanged.
+
+### Local validation
+
+Both builds passed isolated Chrome settings tests, signed update installation, tamper rejection, rollback and training preservation checks. The upgrade simulation used the new updater with a 0.9.1 fixture. Existing 0.9.1 installations require the manual upgrade above.
+
+### SHA-256
+
+```text
+cfb5f09419ac6080dd4ad71c13208985e31377d9f6009ea13bf3decfda745992  YapSetup.exe
+d869c606a3309b323cf5d59ed5e26d6392c893bcc02d16d9900c29a62dc46754  Yap-Extension.zip
+bbdedc637192206b84d1a065eb043975272ee5089d16954e197a48cbfcec355d  Yap-update.signed
+6a41013f40f8b0cbebd1062365761de941d503c85d8de2ea95519e90e1b0116a  Yap-update.zip
+8d667a3c11c9bfa9a1e1c95af9fb2f86ad438c3b61c19b3d67fc5d06ce77f6b4  YapSetup.sha256
+```
+
+[Setup and hardware](https://github.com/Eweyhen/Yap#readme) · [Privacy](https://github.com/Eweyhen/Yap/blob/main/PRIVACY.md) · [Security](https://github.com/Eweyhen/Yap/blob/main/SECURITY.md)
+
 ## [Full Yap 0.9.1](https://github.com/Eweyhen/Yap/releases/tag/v0.9.1) and [Lite 0.6.12](https://github.com/Eweyhen/Yap/releases/tag/v0.6.12-lite)
 
 - **Auto language suggestions.** When listening in Auto, Yap can offer to enable a supported language from a Twitch tag, public chat evidence or two agreeing speech clips. One clip must score at least 85%, both at least 55%, and the average at least 75% within 20 seconds. Weak evidence alone cannot enable a language. Choose **Enable** or **Not now**. Bundled languages need no separate download.
