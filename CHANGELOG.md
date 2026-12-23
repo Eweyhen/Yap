@@ -2,6 +2,47 @@
 
 [Benchmarks and test methods](BENCHMARKS.md) · [Setup](README.md) · [Privacy](PRIVACY.md) · [Security](SECURITY.md)
 
+## [Full Yap 0.10.1](https://github.com/Eweyhen/Yap/releases/tag/v0.10.1) and [Lite 0.6.13](https://github.com/Eweyhen/Yap/releases/tag/v0.6.13-lite)
+
+**YAP — Translating language barriers into communities.**
+
+- The main popup now features YAP’s slogan.
+- **Settings → Feedback** opens [GitHub Issues](https://github.com/Eweyhen/Yap/issues) for bug reports and suggestions. Posts are public. Please omit personal details and [report security concerns privately](https://github.com/Eweyhen/Yap/security/advisories/new).
+- **Settings → Support YAP** opens PayPal in a new tab. Donations are optional. YAP will always be free.
+- Both links open only when selected. No new extension permissions, reminders or tracking.
+
+Tested locally in Chrome for layout, navigation, link destinations and error handling.
+
+### Full Yap for Windows
+
+**Already using 0.10.0?** Automatic updates check daily while Chrome is open. Stop translation and release local resources to let Yap install while idle. For a manual check, open **Settings → Updates → Check for app updates**. Select your unpacked folder if prompted. Save any drafts before the extension reloads.
+
+**New installation or 0.9.1 and earlier?** Use [YapSetup.exe](https://github.com/Eweyhen/Yap/releases/download/v0.10.1/YapSetup.exe) and [Yap-Extension.zip](https://github.com/Eweyhen/Yap/releases/download/v0.10.1/Yap-Extension.zip). [Installation instructions](https://github.com/Eweyhen/Yap#readme). Keep your Windows account, Chrome profile and original extension folder when upgrading.
+
+The Windows installer is unsigned and contains readable Python. Only run it if you trust the source. The built-in updater verifies the signed manifest and update archive. Leave the two Yap-update files to the updater.
+
+### SHA-256
+
+```text
+5fca9b800ea013ab07374020b859e921157d6c335495cfcd172c06411a519700  YapSetup.exe
+c2090e30ab6e42de2be89e784ad15a673a72cadc01ccd7f0872835dd3f454658  Yap-Extension.zip
+0ecfd3e3ed18c75d12af4ac7fdc7b44c2e45d783fad2e711a459829590cd10ad  Yap-update.signed
+8d9bb1541e8c5763f2b052aede5f6372ef4ebdb273e1183ad988d74022d35f83  Yap-update.zip
+f477307b4bae468c581d4e987f464dac4b340f2d82571ebcefd7e43b40917732  YapSetup.sha256
+```
+
+### Yap Lite for Chrome
+
+[Download Yap-Lite-0.6.13.zip](https://github.com/Eweyhen/Yap/releases/download/v0.6.13-lite/Yap-Lite-0.6.13.zip). Extract it into a permanent folder. In `chrome://extensions`, enable Developer mode and choose **Load unpacked**. If upgrading, replace the files in your existing Lite folder and click **Reload**. Refresh Twitch.
+
+This GitHub preview runs in Chrome without a desktop installer. The Chrome Web Store release is unchanged.
+
+**SHA-256** for Yap-Lite-0.6.13.zip
+
+```text
+a61c04ea70d659a729975c4949a801231f4e7fccc91f8fa812eb9c0572d943f4
+```
+
 ## [Full Yap 0.10.0](https://github.com/Eweyhen/Yap/releases/tag/v0.10.0) · Windows
 
 **Coming from 0.9.1 or earlier?** Install both [YapSetup.exe](https://github.com/Eweyhen/Yap/releases/download/v0.10.0/YapSetup.exe) and [Yap-Extension.zip](https://github.com/Eweyhen/Yap/releases/download/v0.10.0/Yap-Extension.zip) once to get the new updater. Save drafts, stop translation and release local resources. Choose **Install or repair** using the same Windows account. Extract the extension into your existing unpacked folder, reload Yap at `chrome://extensions` and refresh Twitch. Keep the same Chrome profile and folder to retain your settings and training.
