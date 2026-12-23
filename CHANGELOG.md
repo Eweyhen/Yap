@@ -2,6 +2,41 @@
 
 [Benchmarks and test methods](BENCHMARKS.md) · [Setup](README.md) · [Privacy](PRIVACY.md) · [Security](SECURITY.md)
 
+## Full Yap 0.11.0 and Yap Lite 0.7.0
+
+**YAP — Translating language barriers into communities.**
+
+### Follow the conversation as you switch streams
+
+Turn on **Auto start/stop** to translate supported Twitch channels in your enabled languages and skip your primary language. Yap checks the channel’s language tags, title and recent visible chat on your device. If Twitch loads that information late, Yap checks again for a limited time.
+
+- **Include audio** is on by default within Auto start/stop. A saved off choice stays off. Auto start/stop itself starts off.
+- Supported players can start subtitles without a separate click, even with the player muted. The **ON** badge indicates automatic listening. Switching away ends automatic player listening. **Stop** pauses automation on the current channel until you leave or restart.
+- **Start listening** remains available for manual tab audio when the player cannot provide audio automatically.
+- Audio stays on your device. If you selected a cloud translator, your enabled text categories can include speech transcripts. Review the [privacy policy](PRIVACY.md).
+
+### Captions, chat and page text
+
+- Set **Hide subtitles after** to 1–30 seconds or **Does not disappear**. New speech replaces the caption immediately. The timer applies to the last caption.
+- Improved translation of mixed-language stream titles and tags. Added checks for untranslated source text in subtitles and improved handling of common Twitch phrases.
+- **Translation pre-cache** now has Off and On. On prepares eligible page text and recent chat locally. Speech preloading remains separate. **Release local resources** clears the active cache and unloads models.
+- **Optional sound captions** can label laughter, applause, music and other sounds. Run Auto configure while idle. On eligible systems, Settings → Subtitles offers a separate 15 MB YAMNet download. Chrome requests access to Google Storage. The model runs locally and can misclassify overlapping sounds.
+
+### Full Yap for Windows
+
+- Faster speech preparation during short channel switches when sufficient resources are available. On the test PC, a warm switch took **16 ms**, down from about **2.15 seconds**. Cold startup and speech inference did not show the same gain. Temporary retention used about 3.1 GiB of GPU memory.
+- The Windows installer retries brief file locks during setup. The installer remains unsigned. Verify its SHA-256 checksum before running it.
+- Existing compatible installations can use the signed updater. Keep your Chrome profile and Windows account, and avoid uninstalling if you want to retain personalization.
+
+### Yap Lite for Chrome
+
+- Improved the order of simultaneous translation jobs. In the local comparison, drafts finished **77% sooner** and incoming chat **51% sooner**.
+- Whisper Small recognition averaged **2.33 seconds**, down from **2.55 seconds**, across 24 audible recordings. Both builds produced the same outputs on all 25 paired recordings.
+- Improved audio recovery during navigation, startup when the popup closes, and retention of individual page settings, including audio-only use.
+- Lite still runs entirely in Chrome. The GitHub ZIP requires manual installation. Chrome Web Store updates use Chrome’s own distribution process.
+
+See [benchmarks and limitations](BENCHMARKS.md) and the [installation guide](README.md).
+
 ## [Full Yap 0.10.1](https://github.com/Eweyhen/Yap/releases/tag/v0.10.1) and [Lite 0.6.13](https://github.com/Eweyhen/Yap/releases/tag/v0.6.13-lite)
 
 **YAP — Translating language barriers into communities.**

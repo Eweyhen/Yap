@@ -12,8 +12,8 @@ This includes tab audio capture, Twitch page and draft access, local browser sto
 
 ## Identify your build
 
-- [Full Yap 0.10.1](https://github.com/Eweyhen/Yap/releases/tag/v0.10.1) uses the [0.10.1 Windows companion](https://github.com/Eweyhen/Yap/releases/tag/v0.10.1). Include both versions when reporting a problem. Never attach learned files.
-- [Yap Lite 0.6.13](https://github.com/Eweyhen/Yap/releases/tag/v0.6.13-lite) runs inside Chrome. It does not require a Windows installer.
+- [Full Yap 0.11.0](https://github.com/Eweyhen/Yap/releases/tag/v0.11.0) uses the [0.11.0 Windows companion](https://github.com/Eweyhen/Yap/releases/tag/v0.11.0). Include both versions when reporting a problem. Never attach learned files.
+- [Yap Lite 0.7.0](https://github.com/Eweyhen/Yap/releases/tag/v0.7.0-lite) runs inside Chrome. It does not require a Windows installer.
 - For GitHub downloads, compare the SHA-256 of each file with its release notes. If it differs, do not run or load that file. The Windows installer is unsigned. A matching checksum alone does not verify the publisher’s identity.
 
 Please report unexpected capture before Start, background activity after Stop or unexpected network traffic privately. For GitHub previews, use the current matching extension and companion. [Release checksums](CHANGELOG.md) are listed by edition.
@@ -32,9 +32,9 @@ Only grant access to translation endpoints you trust. A connection test sends a 
 
 ## Model integrity and local data
 
-The 0.10.1 Windows companion protects stored learning with current-user Windows DPAPI. Software running under the same account may still access it. Model checks verify existing downloads. Older offline speech installations acquire verification records at the next successful online check.
+The 0.11.0 Windows companion protects stored learning with current-user Windows DPAPI. Software running under the same account may still access it. Model checks verify existing downloads. Older offline speech installations acquire verification records at the next successful online check.
 
-Lite 0.6.13 verifies downloaded files against pinned SHA-256 values and rechecks each file on first use after seven days. Routine startup checks may miss same-size damage between full checks. Stop translation and use **Settings → Check for missing files** to verify immediately. If verification repeatedly fails, stop using the affected model and report the error privately.
+Lite 0.7.0 verifies downloaded files against pinned SHA-256 values and rechecks each file on first use after seven days. Routine startup checks may miss same-size damage between full checks. Stop translation and use **Settings → Check for missing files** to verify immediately. If verification repeatedly fails, stop using the affected model and report the error privately.
 
 ## Preloading and Auto suggestions
 

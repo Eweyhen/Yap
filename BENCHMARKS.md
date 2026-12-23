@@ -7,6 +7,32 @@
 
 [Release history](CHANGELOG.md) · [Setup and troubleshooting](README.md)
 
+## Full 0.11.0 and Lite 0.7.0
+
+Windows, Ryzen 7 9800X3D, 32 GB RAM and GeForce RTX 5080. Lite used CPU/WebAssembly. Local builds were compared on this computer. Results vary with hardware, language, model and competing workloads.
+
+### Full speech preparation
+
+Two runs per build using a German recording translated into English. After a 1.1-second switch, preparation took 2,157 and 2,135 ms before tuning and 16 ms in both tuned runs. First preparation averaged 2,448 and 2,447 ms respectively. All 24 outputs matched. Warm inference did not improve. The switch figures exclude recording, recognition and translation. Temporary retention used about 3.1 GiB of GPU memory and expired by 31 seconds in this test.
+
+### Lite translation under load
+
+Seven simultaneous English-to-Spanish requests with local M2M100. Each value is the average time until the last request of that type finished across four measured rounds per build. All outputs matched. These are controlled comparisons against the original local build before queue tuning.
+
+| Category | Before | Tuned |
+|---|---:|---:|
+| Outgoing draft | 2.526 s | 0.575 s |
+| Incoming chat | 5.673 s | 2.783 s |
+| Caption text after recognition | 1.709 s | 1.145 s |
+| Chat rules | 4.093 s | 3.852 s |
+| Page text | 3.358 s | 3.344 s |
+
+### Lite speech and live delivery
+
+Whisper Small used four CPU threads before tuning and six on this eligible test system after tuning. Five recordings per language from [Google FLEURS](https://huggingface.co/datasets/google/fleurs) ([CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)) were trimmed to five seconds. One quiet input was skipped. Language identification matched 23 of 24 audible clips. The 22 captioned pairs averaged 3.44 seconds before and 3.23 seconds after for recognition plus translation. Recognition alone averaged 2.55 and 2.33 seconds. Identical outputs across versions can still contain translation errors.
+
+A separate live Lite run covered Spanish, French, Italian, Portuguese and German, followed by English as the primary language. The French channel opened in a new tab. All five started automatically. English stopped translation. Of 17 completed recognitions, 16 matched the channel tag and 14 produced visible captions. Mean time from clip end to display was 4.35 seconds, excluding five seconds of audio collection. Channel tags and visible captions do not measure translation accuracy.
+
 ## Full 0.9.1 and Lite 0.6.12
 
 ### Language detection results
