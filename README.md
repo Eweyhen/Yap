@@ -1,7 +1,5 @@
 ![Yap](yap.png)
 
-# YAP — Translating language barriers into communities.
-
 > **AI disclosure** — Yap and Yap Lite were developed with assistance from GPT 6.3 Astra.
 
 Follow live streams with translated captions, read Twitch chat in your language and translate your replies before sending. Speech stays on your device. Text translation runs locally by default, with optional cloud providers. Choose one edition at a time.
