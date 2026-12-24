@@ -2,6 +2,25 @@
 
 [Benchmarks and test methods](BENCHMARKS.md) · [Setup](README.md) · [Privacy](PRIVACY.md) · [Security](SECURITY.md)
 
+## Full YAP 0.12.0 and YAP Lite 0.8.0
+
+- Auto start/stop can reuse loaded models for up to 10 seconds between Twitch channels. Each channel gets fresh translation context. Text-only sessions keep audio off.
+- Translate sidebar names, channel previews, pinned authors and custom rewards. Game and reward context help distinguish short labels from ordinary chat.
+- Improved handling of Japanese stream slang, Monster Hunter terminology and quantities. Added dictionary import and lookup in Settings.
+- Fixed an issue where the translation controls blocked Twitch’s emote picker. Fixed a speech startup issue in Chrome.
+- Removed automatic diagnostic collection from the public builds. Older local Windows logs may remain on disk.
+- Added optional Whisper Large V3 Turbo with a separate 1.62 GB model download. Existing model defaults stay in place.
+
+[Full downloads and checksums](https://github.com/Eweyhen/Yap/releases/tag/v0.12.0) · [Lite download and checksum](https://github.com/Eweyhen/Yap/releases/tag/v0.8.0-lite)
+
+### Testing
+
+On a Ryzen 7 9800X3D and RTX 5080 with Hy-MT3 7B, speech was ready in 1.48 and 1.27 seconds on two warm channel switches. The first new transcription responses took 5.30 and 5.96 seconds. These were development measurements before rendering. Cold starts and other hardware will vary.
+
+On a Ryzen 7 9800X3D and RTX 5080, the first page replacement took 1.98 and 3.18 seconds on two warm channel switches. The first visible captions took 10.81 and 10.44 seconds. Results depend on speech timing and hardware.
+
+Clean installs and upgrades from Full 0.11.0 and Lite 0.7.0 were tested in isolated Chrome profiles. Settings, the test credential vault and cache marker survived reload and restart. Windows tests covered CPU and NVIDIA hardware. AMD performance remains unverified for this release.
+
 ## Full Yap 0.11.0 and Yap Lite 0.7.0
 
 **YAP — Translating language barriers into communities.**
