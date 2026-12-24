@@ -14,6 +14,8 @@ Select **Add to Chrome**, then **Add extension**. Open Yap Lite on Twitch to dow
 
 **[Privacy policy](PRIVACY.md)** · **[Report a security concern privately](https://github.com/Eweyhen/Yap/security/advisories/new)** · [Security policy for Yap and Yap Lite](https://github.com/Eweyhen/Yap/security/policy)
 
+**[Monster Hunter dictionary · Japanese ↔ English](Dictionaries/Monster-Hunter)** — Browse or download 1,036 terms. In-app import requires a build with **Game dictionaries** in Settings. Full 0.11.0 and Lite 0.7.0 support manual reference only.
+
 ## Get the latest GitHub previews
 
 These are manual downloads. The GitHub preview may be newer than the version available in the Chrome Web Store.
