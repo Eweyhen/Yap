@@ -7,6 +7,10 @@
 
 [Release history](CHANGELOG.md) · [Setup and troubleshooting](README.md)
 
+## Lite 0.8.9 · local Edge replay
+
+Whisper Small and M2M100 took a median **2.92 seconds** for speech recognition and translation after collecting a clip. Median direct text translation took **397 ms**. The replay used 12 clips from two spoken phrases and 48 text requests from 12 distinct prompts. Repeated outputs matched the prior test build, including existing errors. This test measures processing time on one system. It does not establish accuracy across languages or end-to-end live latency.
+
 ## Full 0.11.0 and Lite 0.7.0
 
 Windows, Ryzen 7 9800X3D, 32 GB RAM and GeForce RTX 5080. Lite used CPU/WebAssembly. Local builds were compared on this computer. Results vary with hardware, language, model and competing workloads.
