@@ -16,7 +16,7 @@ MyMemory needs no key. Yap stores a local count and reset time to estimate its 5
 
 ## What Yap reads
 
-**Automatic translation in Full 0.11.0 and Lite 0.7.0.** Auto start/stop is off by default. Enabling it lets Yap inspect the active Twitch channel, language tags, title and recent visible public chat to determine the language locally. For supported languages you enable, Yap applies your saved translation choices. It skips your primary language.
+**Automatic translation starting with Full 0.11.0 and Lite 0.7.0.** Auto start/stop is off by default. Enabling it lets Yap inspect the active Twitch channel, language tags, title and recent visible public chat to determine the language locally. For supported languages you enable, Yap applies your saved translation choices. It skips your primary language.
 
 Include audio defaults to on within this optional feature unless you saved a different choice. When enabled, Yap can begin processing the visible Twitch player's audio without an additional click, even when muted. It stops automatic player listening when you leave the channel or switch tabs. Stop pauses it for that channel. The ON badge indicates automatic listening. Turn off Include audio for text only. Audio stays local. If you chose a cloud provider, enabled text categories can include speech transcripts and public chat, which may be sent automatically under your provider settings.
 
@@ -46,7 +46,7 @@ Lite versions from 0.6.6 onward store local verification timestamps for cached m
 
 Chrome stores preferences, update dates and local session state. Lite stores downloaded models in Chrome. Auto configure checks available resources locally. The Windows companion keeps installed models and hardware configuration on your PC. Optional game dictionaries are stored on your device. Downloading one contacts GitHub. Importing a local TSV does not require a download.
 
-**Public Full 0.12.0 and Lite 0.8.0** do not collect or upload diagnostic logs. The extension clears old caption counters and Lite event logs on startup. Older versions may keep diagnostic events locally. Existing Windows log files and previously exported files can remain on disk after an upgrade. Keep them private.
+**Public Full 0.12.0 and 0.12.5 and Lite 0.8.0 and 0.8.9** do not collect or upload diagnostic logs. The extension clears old caption counters and Lite event logs on startup. Older versions may keep diagnostic events locally. Existing Windows log files and previously exported files can remain on disk after an upgrade. Keep them private.
 
 Yap processes audio in short segments and uses temporary text and translation data during a session. It does not maintain an audio archive or a conversation history. Use Stop to end audio capture and Release local resources to unload models. To clear local data, remove the extension in Chrome and, for the Windows edition, uninstall the companion in Windows Settings. Delete exported diagnostics and downloaded installers separately.
 
@@ -74,7 +74,7 @@ Model downloads and model update checks contact Hugging Face and its file hosts 
 
 ## Use and sharing
 
-Yap uses the data described here to provide and maintain translation. The developer does not sell user data, use it for advertising or credit decisions, or receive your diagnostics automatically. If you voluntarily share a log for support, only send information you want the recipient to see.
+Yap uses the data described here to provide and maintain translation. The developer does not sell user data, use it for advertising or credit decisions, or receive your diagnostics automatically. When requesting support, leave out private information and logs from older versions.
 
 Yap complies with the [Chrome Web Store User Data Policy, including its Limited Use requirements](https://developer.chrome.com/docs/webstore/program-policies/limited-use), when handling information obtained through Google APIs. The developer does not receive or use translation content to train models. Only the optional on-device training described above uses examples you explicitly provide.
 
