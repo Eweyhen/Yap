@@ -2,6 +2,18 @@
 
 [Benchmarks and test methods](BENCHMARKS.md) · [Setup](README.md) · [Privacy](PRIVACY.md) · [Security](SECURITY.md)
 
+## Full YAP 0.12.5 and YAP Lite 0.8.9
+
+- Full limits the prompt cache to 1,024 MiB and improves caption recovery. The public Windows updater checks signed manifests, rejects unexpected files and supports rollback.
+- Lite skips unused speech outputs, shares repeated text requests and prioritizes captions during page translation. It rechecks delivery when Twitch replaces the player.
+- Public builds exclude diagnostic histories. Lite removes older troubleshooting records on upgrade. No new model weights are included.
+
+**Upgrading Full YAP from 0.12.0 or earlier?** The updater runtime changed. Install both 0.12.5 files once. Save drafts, stop listening, release local resources and close the popup. Verify the unsigned installer and select **Install or repair** under the same Windows account. Replace the unpacked extension files in the same folder and reload in the same Chrome profile. Avoid uninstalling or resetting learning.
+
+[Full release](https://github.com/Eweyhen/Yap/releases/tag/v0.12.5) · [Lite release](https://github.com/Eweyhen/Yap/releases/tag/v0.8.9-lite) · [Test details](BENCHMARKS.md)
+
+[Windows SHA-256 checksums](https://github.com/Eweyhen/Yap/releases/download/v0.12.5/SHA256SUMS.txt) · Lite ZIP SHA-256 `c6866a5e2d2588790bb3256d7700553f7613511283d542ca6f026d3237ce25be`
+
 ## Full YAP 0.12.0 and YAP Lite 0.8.0
 
 - Auto start/stop can reuse loaded models for up to 10 seconds between Twitch channels. Each channel gets fresh translation context. Text-only sessions keep audio off.
